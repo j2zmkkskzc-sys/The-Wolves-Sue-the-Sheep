@@ -1,1573 +1,1921 @@
 
+
 <!DOCTYPE html>
+
 <html lang="ko">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>The Wolves Sue the Sheep</title>
 
 <style>
-/* =========================
-   1. 기본 설정
-========================= */
 
 * {
+
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+
 }
 
 body {
-  font-family: "Pretendard", "Noto Sans KR", sans-serif;
-  color: #40374b;
+
+  margin: 0;
+
+  font-family: "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+
+  background: #17231d;
+
+  color: #fff;
+
 }
 
 button {
+
   font-family: inherit;
+
   cursor: pointer;
+
 }
 
-/* =========================
-   2. 메인 화면
-========================= */
+#app {
 
-.main-screen {
   min-height: 100vh;
-  min-height: 100svh;
-  position: relative;
+
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 30px 20px;
-  background: linear-gradient(
-    #a9c9e5 0%,
-    #e8e6df 50%,
-    #b5c99e 100%
-  );
-}
 
-.sun {
-  position: absolute;
-  top: 12%;
-  right: 13%;
-  width: 90px;
-  height: 90px;
-  border-radius: 50%;
-  background: #fff0c7;
-}
-
-.mountains {
-  position: absolute;
-  bottom: 19%;
-  width: 120%;
-  height: 35%;
-  background: #829c9a;
-  clip-path: polygon(
-    0 100%, 15% 20%, 28% 70%,
-    45% 5%, 62% 72%, 78% 18%, 100% 100%
-  );
-  opacity: 0.55;
-}
-
-.forest {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: 28%;
-  background: #78966d;
-  clip-path: polygon(
-    0 35%, 10% 15%, 20% 35%,
-    30% 10%, 40% 35%, 50% 12%,
-    60% 35%, 70% 10%, 80% 35%,
-    90% 15%, 100% 35%,
-    100% 100%, 0 100%
-  );
-}
-
-.title-area {
-  z-index: 2;
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.title-icon {
-  font-size: 48px;
-  margin-bottom: 8px;
-}
-
-.game-title {
-  color: #39304d;
-  font-family: Georgia, serif;
-  font-size: clamp(35px, 7vw, 68px);
-  line-height: 1.05;
-}
-
-.subtitle {
-  margin-top: 18px;
-  font-size: clamp(13px, 2.5vw, 19px);
-  font-weight: 600;
-  color: #51475b;
-}
-
-.court-area {
   position: relative;
-  z-index: 2;
-  width: min(480px, 90vw);
-  height: 230px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+
 }
 
-.court {
-  width: 85%;
-  height: 180px;
-  background: #eadccf;
-  border: 5px solid #bba99f;
-  border-radius: 12px 12px 3px 3px;
-  box-shadow: 0 10px 0 rgba(75,71,72,0.15);
-  position: relative;
-  text-align: center;
-  padding-top: 18px;
-}
+.screen {
 
-.court-roof {
-  position: absolute;
-  top: -43px;
-  left: -5%;
-  width: 110%;
-  height: 50px;
-  background: #d9c7ba;
-  border: 5px solid #bba99f;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
-.court-symbol {
-  font-size: 36px;
-  margin-top: 10px;
-}
-
-.columns {
-  display: flex;
-  justify-content: space-evenly;
-  height: 90px;
-  margin-top: 12px;
-}
-
-.column {
-  width: 23px;
-  background: #fff5e9;
-  border: 2px solid #c8b7a8;
-  border-radius: 5px;
-}
-
-.court-steps {
-  position: absolute;
-  bottom: -40px;
-  left: -8%;
-  width: 116%;
-  height: 35px;
-  background: #cdb9aa;
-  border: 3px solid #b7a496;
-}
-
-.characters {
-  position: absolute;
-  z-index: 3;
-  bottom: 13%;
-  width: min(1000px, 95%);
-  display: flex;
-  justify-content: space-between;
-  pointer-events: none;
-}
-
-.character {
-  font-size: clamp(75px, 15vw, 150px);
-}
-
-.menu {
-  position: relative;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  margin-top: -15px;
-  width: min(310px, 85vw);
-}
-
-.menu-button {
-  width: 100%;
-  min-height: 54px;
-  border-radius: 35px;
-  border: 2px solid #b9a7a0;
-  background: #fff1df;
-  color: #40364b;
-  font-size: 17px;
-  font-weight: bold;
-}
-
-.menu-button.primary {
-  min-height: 65px;
-  background: #514267;
-  border: 3px solid #e9d8c8;
-  color: white;
-  font-size: 21px;
-}
-
-.bottom-message {
-  position: absolute;
-  z-index: 4;
-  bottom: 20px;
-  left: 20px;
-  padding: 13px 18px;
-  border-radius: 20px;
-  color: white;
-  background: rgba(48,43,60,0.7);
-  font-size: 13px;
-}
-
-/* =========================
-   3. 사건 소개 화면
-========================= */
-
-.intro-screen {
   display: none;
+
   min-height: 100vh;
-  min-height: 100svh;
+
   position: relative;
+
   overflow: hidden;
-  padding: 20px;
-  background: #d9cbbd;
+
 }
 
-.intro-screen.active {
+.screen.active {
+
   display: flex;
+
   flex-direction: column;
-  animation: screenFade 0.6s ease both;
+
 }
 
-@keyframes screenFade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
+.content {
 
-/* 상단 */
+  width: min(1100px, 92%);
 
-.intro-header {
+  margin: auto;
+
   position: relative;
-  z-index: 5;
-  width: min(900px, 100%);
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+
+  z-index: 3;
+
+  padding: 38px 0;
+
 }
 
-.back-button {
-  border: 1px solid #c5b4a6;
-  border-radius: 25px;
-  padding: 10px 17px;
-  color: #514267;
-  background: rgba(255,250,243,0.9);
-  font-weight: bold;
+h1, h2, h3, p {
+
+  margin-top: 0;
+
 }
 
-.case-number {
+h1 {
+
+  font-size: clamp(32px, 6vw, 62px);
+
+  line-height: 1.2;
+
+}
+
+h2 {
+
+  font-size: clamp(25px, 4vw, 40px);
+
+}
+
+p {
+
+  line-height: 1.8;
+
+}
+
+.eyebrow {
+
+  color: #d9c18e;
+
   font-size: 13px;
+
+  letter-spacing: 3px;
+
   font-weight: bold;
+
+}
+
+.btn {
+
+  border: 0;
+
+  border-radius: 12px;
+
+  padding: 15px 27px;
+
+  background: #d7bd83;
+
+  color: #263329;
+
+  font-weight: 800;
+
+  font-size: 16px;
+
+  transition: .2s;
+
+}
+
+.btn:hover {
+
+  transform: translateY(-3px);
+
+  background: #f0d9a4;
+
+}
+
+.btn.secondary {
+
+  background: rgba(255,255,255,.14);
+
+  border: 1px solid rgba(255,255,255,.4);
+
+  color: white;
+
+}
+
+.btn-row {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: 28px;
+
+}
+
+.panel {
+
+  background: rgba(23, 34, 28, .88);
+
+  border: 1px solid rgba(255,255,255,.17);
+
+  border-radius: 18px;
+
+  padding: 24px;
+
+  backdrop-filter: blur(8px);
+
+}
+
+.small-label {
+
+  color: #dfc58e;
+
+  font-size: 12px;
+
+  font-weight: bold;
+
   letter-spacing: 2px;
-  color: #fffaf3;
-  text-shadow: 0 1px 4px #55483f;
+
+  margin-bottom: 10px;
+
 }
 
-/* =========================
-   4. 법정 장면
-========================= */
+/* --------------------------------
 
-.scene {
+   1. 메인 화면
+
+-------------------------------- */
+
+#home {
+
+  background:
+
+    linear-gradient(180deg, rgba(20,35,27,.25), rgba(15,28,22,.9)),
+
+    linear-gradient(#819b84 0%, #526e55 48%, #283f31 100%);
+
+  justify-content: center;
+
+  text-align: center;
+
+}
+
+.home-sun {
+
+  position: absolute;
+
+  width: 180px;
+
+  height: 180px;
+
+  border-radius: 50%;
+
+  background: #e6c98b;
+
+  top: 12%;
+
+  right: 17%;
+
+  opacity: .85;
+
+}
+
+.home-mountain {
+
+  position: absolute;
+
+  bottom: 0;
+
+  width: 0;
+
+  height: 0;
+
+  border-left: 35vw solid transparent;
+
+  border-right: 35vw solid transparent;
+
+  border-bottom: 45vh solid #344e3b;
+
+}
+
+.home-mountain.one {
+
+  left: -12%;
+
+}
+
+.home-mountain.two {
+
+  right: -12%;
+
+  border-bottom-color: #263c30;
+
+  transform: scale(.8);
+
+}
+
+.home-title {
+
+  text-shadow: 0 5px 20px rgba(0,0,0,.45);
+
+}
+
+.home-subtitle {
+
+  color: #e5dfc9;
+
+  letter-spacing: 3px;
+
+}
+
+.home-animals {
+
+  font-size: clamp(55px, 10vw, 100px);
+
+  margin: 30px 0 15px;
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 45px;
+
+}
+
+/* --------------------------------
+
+   공통 일러스트 배경
+
+-------------------------------- */
+
+.meadow-bg {
+
+  background:
+
+    linear-gradient(180deg, #9bb2a0 0%, #c2c29a 48%, #8b9561 49%, #596b3f 100%);
+
   position: relative;
-  flex: 1;
-  width: min(1000px, 100%);
-  min-height: 420px;
-  margin: 20px auto 0;
-  border-radius: 25px;
-  overflow: hidden;
-  border: 4px solid #d6c3ad;
-  box-shadow: 0 12px 30px rgba(54,40,35,0.18);
-  background: #d5b99c;
+
 }
 
-.court-background {
+.meadow-bg::before {
+
+  content: "";
+
   position: absolute;
+
   inset: 0;
-  width: 100%;
-  height: 100%;
+
   background:
-    linear-gradient(
-      rgba(68,49,42,0.08),
-      rgba(68,49,42,0.15)
-    ),
-    linear-gradient(
-      90deg,
-      #c5a88c 0%,
-      #ead8bc 18%,
-      #f1e2ca 50%,
-      #ead8bc 82%,
-      #c5a88c 100%
-    );
+
+    radial-gradient(ellipse at 20% 65%, rgba(60,84,46,.5), transparent 30%),
+
+    radial-gradient(ellipse at 80% 72%, rgba(57,76,41,.6), transparent 35%);
+
 }
 
-/* 법정 벽 */
+.dead-tree {
 
-.wall-panel {
   position: absolute;
-  top: 0;
+
+  bottom: 12%;
+
+  width: 16px;
+
+  height: 180px;
+
+  background: #4b4939;
+
+  border-radius: 10px;
+
+  transform: rotate(7deg);
+
+}
+
+.dead-tree::before,
+
+.dead-tree::after {
+
+  content: "";
+
+  position: absolute;
+
+  width: 90px;
+
+  height: 10px;
+
+  background: #4b4939;
+
+  border-radius: 10px;
+
+}
+
+.dead-tree::before {
+
+  top: 35px;
+
+  left: -60px;
+
+  transform: rotate(-35deg);
+
+}
+
+.dead-tree::after {
+
+  top: 75px;
+
   left: 0;
+
+  transform: rotate(30deg);
+
+}
+
+.dead-tree.left {
+
+  left: 12%;
+
+}
+
+.dead-tree.right {
+
+  right: 14%;
+
+  transform: rotate(-9deg) scale(.8);
+
+}
+
+.cracked-ground {
+
+  position: absolute;
+
+  bottom: 0;
+
+  height: 26%;
+
   width: 100%;
-  height: 55%;
-  border-bottom: 13px solid #8b6651;
+
   background:
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 18%,
-      rgba(111,77,57,0.15) 18.2% 18.6%
-    );
+
+    repeating-linear-gradient(125deg, transparent 0 40px, rgba(48,48,32,.25) 41px 43px),
+
+    linear-gradient(#73734c, #494d36);
+
 }
 
-/* 창문 */
+/* --------------------------------
 
-.window {
+   2. 인트로 1 : 사건 안내
+
+-------------------------------- */
+
+#intro1 {
+
+  justify-content: center;
+
+  background: #596b4d;
+
+}
+
+#intro1 .content {
+
+  text-align: center;
+
+}
+
+#intro1 h2 {
+
+  text-shadow: 0 3px 10px rgba(0,0,0,.5);
+
+}
+
+.incident-card {
+
+  max-width: 720px;
+
+  margin: 22px auto;
+
+  text-align: left;
+
+  background: rgba(30,39,28,.83);
+
+  padding: 28px;
+
+  border-radius: 18px;
+
+  border: 1px solid rgba(255,255,255,.2);
+
+}
+
+.incident-card p {
+
+  color: #f0eadb;
+
+}
+
+/* --------------------------------
+
+   3. 인트로 2~3 : 동물 등장
+
+-------------------------------- */
+
+.character-scene {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 55px;
+
+  min-height: 320px;
+
+  margin: 20px 0;
+
+}
+
+.animal {
+
+  font-size: clamp(100px, 18vw, 175px);
+
+  display: inline-block;
+
+  filter: drop-shadow(0 12px 9px rgba(0,0,0,.25));
+
+}
+
+.animal.worried {
+
+  animation: worried 1.8s ease-in-out infinite;
+
+}
+
+.animal.angry {
+
+  animation: angry .7s ease-in-out infinite alternate;
+
+}
+
+.animal.sad {
+
+  transform: rotate(-8deg);
+
+}
+
+.animal.speaking {
+
+  animation: speaking .45s ease-in-out infinite alternate;
+
+}
+
+@keyframes worried {
+
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+
+  50% { transform: translateY(-8px) rotate(3deg); }
+
+}
+
+@keyframes angry {
+
+  from { transform: translateX(-3px) rotate(-2deg); }
+
+  to { transform: translateX(3px) rotate(2deg); }
+
+}
+
+@keyframes speaking {
+
+  from { transform: translateY(0); }
+
+  to { transform: translateY(-7px); }
+
+}
+
+.character-caption {
+
+  font-size: 17px;
+
+  font-weight: bold;
+
+  color: #fff2d1;
+
+}
+
+/* --------------------------------
+
+   4. 인트로 4 : 숲의 변화
+
+-------------------------------- */
+
+#intro4 {
+
+  background:
+
+    linear-gradient(180deg, rgba(20,35,28,.15), rgba(18,30,23,.72)),
+
+    linear-gradient(#9aa995 0%, #7f9678 45%, #42583d 46%, #293b2b 100%);
+
+}
+
+.forest-layer {
+
   position: absolute;
-  top: 9%;
-  width: 16%;
-  height: 34%;
-  background: linear-gradient(#b7d2d8, #e4e5d2);
-  border: 9px solid #8b6651;
-  border-radius: 80px 80px 5px 5px;
-  box-shadow: inset 0 0 0 3px #d7bd9b;
+
+  inset: 0;
+
+  overflow: hidden;
+
 }
 
-.window.left {
-  left: 7%;
+.forest-tree {
+
+  position: absolute;
+
+  bottom: 12%;
+
+  font-size: clamp(65px, 10vw, 120px);
+
+  opacity: .85;
+
 }
 
-.window.right {
-  right: 7%;
+.forest-tree.t1 { left: 3%; }
+
+.forest-tree.t2 { left: 18%; bottom: 17%; }
+
+.forest-tree.t3 { right: 4%; }
+
+.forest-tree.t4 { right: 21%; bottom: 17%; }
+
+.cause-grid {
+
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 14px;
+
+  margin-top: 25px;
+
 }
 
-.window::before {
+.cause {
+
+  background: rgba(25,37,29,.88);
+
+  border: 1px solid rgba(255,255,255,.18);
+
+  border-radius: 15px;
+
+  padding: 17px;
+
+  display: flex;
+
+  gap: 13px;
+
+  align-items: center;
+
+}
+
+.cause-icon {
+
+  font-size: 32px;
+
+}
+
+.cause strong {
+
+  display: block;
+
+  margin-bottom: 5px;
+
+}
+
+.cause span {
+
+  color: #d8dfd3;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+
+}
+
+/* --------------------------------
+
+   5. 법정 배경
+
+-------------------------------- */
+
+.court-bg {
+
+  background:
+
+    linear-gradient(180deg, rgba(20,22,25,.2), rgba(12,18,16,.75)),
+
+    linear-gradient(90deg, #4d3b31, #8b7055 50%, #4d3b31);
+
+  position: relative;
+
+}
+
+.court-bg::before {
+
   content: "";
-  position: absolute;
-  width: 5px;
-  height: 100%;
-  left: 50%;
-  background: #8b6651;
-}
 
-.window::after {
-  content: "";
   position: absolute;
+
   width: 100%;
-  height: 5px;
-  top: 55%;
-  background: #8b6651;
+
+  height: 58%;
+
+  top: 0;
+
+  background:
+
+    repeating-linear-gradient(90deg,
+
+      transparent 0 12%,
+
+      rgba(37,27,22,.7) 12.5% 14%,
+
+      transparent 14.5% 25%);
+
+  opacity: .65;
+
 }
 
-/* 판사석 */
+.court-window {
+
+  position: absolute;
+
+  top: 8%;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 230px;
+
+  height: 180px;
+
+  border: 12px solid #4a3529;
+
+  background: linear-gradient(#a6b5a2, #d0b78b);
+
+  border-radius: 100px 100px 0 0;
+
+  opacity: .65;
+
+}
+
+.court-window::after {
+
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+
+  top: 0;
+
+  width: 7px;
+
+  height: 100%;
+
+  background: #4a3529;
+
+}
+
+.court-floor {
+
+  position: absolute;
+
+  bottom: 0;
+
+  width: 100%;
+
+  height: 24%;
+
+  background: repeating-linear-gradient(
+
+    90deg,
+
+    #594536 0 110px,
+
+    #6b5140 111px 220px
+
+  );
+
+  border-top: 8px solid #30271f;
+
+}
 
 .judge-bench {
+
   position: absolute;
-  top: 29%;
+
+  bottom: 23%;
+
   left: 50%;
+
   transform: translateX(-50%);
-  width: 31%;
-  height: 22%;
-  background: #79503b;
-  border: 8px solid #583b30;
+
+  width: min(470px, 70%);
+
+  height: 95px;
+
+  background: linear-gradient(#77563b, #3d2c22);
+
+  border: 7px solid #2d211a;
+
   border-radius: 8px 8px 0 0;
-  box-shadow: inset 0 8px 0 rgba(255,220,174,0.15);
+
+  box-shadow: 0 10px 25px rgba(0,0,0,.3);
+
 }
 
 .judge-bench::before {
-  content: "⚖";
+
+  content: "⚖️";
+
   position: absolute;
-  top: -52px;
+
+  top: -80px;
+
   left: 50%;
+
   transform: translateX(-50%);
-  color: #f2d9a6;
-  font-size: 37px;
+
+  font-size: 55px;
+
 }
 
-.bench-front {
+.court-title {
+
   position: absolute;
-  bottom: -32px;
-  left: -8px;
-  width: calc(100% + 16px);
-  height: 32px;
-  background: #684432;
-  border: 4px solid #583b30;
-}
 
-/* 바닥 */
+  top: 20px;
 
-.floor {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: 36%;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      #a77b59 0 13%,
-      #b58a67 13.2% 13.6%
-    );
-  border-top: 12px solid #76513d;
-}
-
-.floor::before {
-  content: "";
-  position: absolute;
-  top: 35%;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: rgba(74,46,31,0.25);
-}
-
-/* =========================
-   5. 사건 안내 일러스트
-========================= */
-
-.case-illustration {
-  position: absolute;
-  z-index: 2;
-  bottom: 7%;
   left: 50%;
+
   transform: translateX(-50%);
-  width: min(310px, 55%);
-  display: none;
+
+  font-size: 12px;
+
+  letter-spacing: 3px;
+
+  color: rgba(255,255,255,.55);
+
 }
 
-.scene.case-mode .case-illustration {
+/* --------------------------------
+
+   6. 재판 안내
+
+-------------------------------- */
+
+#trialGuide {
+
+  justify-content: center;
+
+}
+
+#trialGuide .content {
+
+  text-align: center;
+
+  max-width: 760px;
+
+}
+
+.trial-steps {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 12px;
+
+  margin-top: 25px;
+
+}
+
+.trial-step {
+
+  background: rgba(26,28,26,.78);
+
+  border: 1px solid rgba(255,255,255,.2);
+
+  border-radius: 14px;
+
+  padding: 18px 10px;
+
+}
+
+.trial-step b {
+
   display: block;
+
+  color: #e5c98e;
+
+  margin-bottom: 8px;
+
 }
 
-.case-illustration svg {
-  width: 100%;
-}
+/* --------------------------------
 
-/* =========================
-   6. 캐릭터 일러스트
-========================= */
+   7. 주장 / 반론 공통
 
-.animal {
-  position: absolute;
-  z-index: 3;
-  bottom: 13%;
-  left: 50%;
-  width: min(300px, 50%);
-  transform: translateX(-50%);
-  opacity: 0;
-  display: none;
-}
+-------------------------------- */
 
-.animal.visible {
-  display: block;
-  animation: animalAppear 0.8s ease forwards;
-}
+.argument-layout {
 
-@keyframes animalAppear {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 35px);
-  }
+  width: min(1200px, 94%);
 
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-}
+  margin: auto;
 
-.animal svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  overflow: visible;
-}
+  padding: 35px 0;
 
-/* 사건 안내 장면에서는 캐릭터 숨김 */
-
-.scene.case-mode .animal {
-  display: none !important;
-}
-
-/* =========================
-   7. 대화창
-========================= */
-
-.dialogue-panel {
   position: relative;
-  z-index: 5;
-  width: min(900px, 100%);
-  min-height: 150px;
-  margin: 18px auto 0;
-  padding: 22px 25px;
-  background: #fffaf1;
-  border: 2px solid #cdb89f;
-  border-radius: 20px;
-  box-shadow: 0 7px 20px rgba(60,45,45,0.12);
+
+  z-index: 3;
+
+  display: grid;
+
+  align-items: center;
+
+  gap: 25px;
+
+  min-height: 100vh;
+
+}
+
+.wolf-layout {
+
+  grid-template-columns: minmax(210px, .8fr) minmax(300px, 1.3fr);
+
+}
+
+.sheep-layout {
+
+  grid-template-columns: minmax(300px, 1.3fr) minmax(210px, .8fr);
+
 }
 
 .speaker {
-  color: #8a674e;
-  font-weight: bold;
-  font-size: 14px;
-  margin-bottom: 12px;
+
+  text-align: center;
+
+  align-self: center;
+
 }
 
-.dialogue-text {
-  font-size: clamp(15px, 2.4vw, 18px);
+.speaker .animal {
+
+  font-size: clamp(105px, 17vw, 180px);
+
+  display: block;
+
+  margin-bottom: 10px;
+
+}
+
+.speaker-name {
+
+  font-size: 23px;
+
+  font-weight: 900;
+
+  color: #f2d9a2;
+
+}
+
+.speech {
+
+  margin-top: 15px;
+
+  background: rgba(23,32,26,.94);
+
+  border: 2px solid rgba(232,208,158,.65);
+
+  padding: 18px;
+
+  border-radius: 18px;
+
+  text-align: left;
+
   line-height: 1.8;
-  color: #443b43;
-  word-break: keep-all;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,.25);
+
 }
 
-.dialogue-text.change {
-  animation: textAppear 0.4s ease both;
+.speech::before {
+
+  content: "대사";
+
+  display: block;
+
+  font-size: 11px;
+
+  letter-spacing: 2px;
+
+  color: #e5c98e;
+
+  font-weight: bold;
+
+  margin-bottom: 8px;
+
 }
-
-@keyframes textAppear {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* =========================
-   8. 주장 및 반론 요약 카드
-========================= */
 
 .argument-summary {
-  display: none;
-  margin-top: 20px;
-  padding: 18px;
-  background: #f2eadc;
-  border: 1px solid #d8c5ad;
-  border-radius: 15px;
-  animation: textAppear 0.5s ease both;
+
+  background: rgba(24,34,28,.93);
+
+  border: 1px solid rgba(255,255,255,.22);
+
+  border-radius: 20px;
+
+  padding: clamp(20px, 3vw, 32px);
+
+  box-shadow: 0 15px 35px rgba(0,0,0,.25);
+
 }
 
-.argument-summary.visible {
-  display: block;
-}
+.argument-summary h2 {
 
-.argument-summary h3 {
-  font-size: 17px;
-  color: #59445a;
-  margin-bottom: 10px;
-}
-
-.argument-summary p {
-  font-size: 14px;
-  line-height: 1.8;
-  color: #594f4b;
-}
-
-.issue-label {
-  margin-top: 16px;
   margin-bottom: 8px;
-  color: #8a674e;
-  font-size: 12px;
-  font-weight: bold;
+
 }
 
-.argument-summary ul {
-  padding-left: 20px;
-  color: #51475b;
-  font-size: 13px;
-  line-height: 1.9;
+.summary-intro {
+
+  color: #d5d9ce;
+
+  font-size: 14px;
+
+  margin-bottom: 20px;
+
 }
 
-/* =========================
-   9. 하단 버튼
-========================= */
+.argument-point {
 
-.dialogue-footer {
-  position: relative;
-  z-index: 5;
-  width: min(900px, 100%);
-  margin: 15px auto 0;
+  padding: 14px 0;
+
+  border-top: 1px solid rgba(255,255,255,.15);
+
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+
+  gap: 12px;
+
+  line-height: 1.65;
+
 }
 
-.progress-label {
-  font-size: 12px;
-  color: #fffaf3;
-  text-shadow: 0 1px 4px #55483f;
-  font-weight: bold;
+.point-number {
+
+  width: 29px;
+
+  height: 29px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #d5bd86;
+
+  color: #263329;
+
+  display: grid;
+
+  place-items: center;
+
+  font-weight: 900;
+
 }
 
-.next-button {
-  min-width: 145px;
-  padding: 14px 24px;
-  border: none;
-  border-radius: 30px;
-  background: #514267;
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
+.argument-footer {
+
+  margin-top: 15px;
+
 }
 
-/* =========================
-   10. 모바일 및 iPad 대응
-========================= */
+/* --------------------------------
 
-@media (max-width: 600px) {
+   8. 완료 화면
 
-  .title-area {
-    margin-top: 35px;
+-------------------------------- */
+
+#complete {
+
+  justify-content: center;
+
+  text-align: center;
+
+}
+
+.complete-card {
+
+  max-width: 700px;
+
+  margin: auto;
+
+  background: rgba(25,31,27,.9);
+
+  border: 1px solid rgba(255,255,255,.2);
+
+  border-radius: 22px;
+
+  padding: 35px;
+
+}
+
+.complete-symbol {
+
+  font-size: 65px;
+
+  margin-bottom: 12px;
+
+}
+
+/* --------------------------------
+
+   공통 반응형
+
+-------------------------------- */
+
+@media (max-width: 700px) {
+
+  .content {
+
+    padding: 35px 0;
+
   }
 
-  .court-area {
-    height: 190px;
+  .character-scene {
+
+    gap: 20px;
+
+    min-height: 230px;
+
   }
 
-  .characters {
-    bottom: 15%;
+  .cause-grid {
+
+    grid-template-columns: 1fr;
+
   }
 
-  .bottom-message {
-    display: none;
+  .trial-steps {
+
+    grid-template-columns: 1fr;
+
   }
 
-  .intro-screen {
-    padding: 13px;
+  .argument-layout {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    padding: 30px 0;
+
   }
 
-  .scene {
-    min-height: 390px;
-    margin-top: 14px;
+  .speaker {
+
+    width: 100%;
+
   }
 
-  .window {
-    height: 28%;
-    border-width: 6px;
+  .speaker .animal {
+
+    font-size: 105px;
+
+    margin-bottom: 0;
+
   }
 
-  .judge-bench {
-    top: 27%;
-    width: 43%;
-  }
+  .speech {
 
-  .animal {
-    bottom: 10%;
-    width: min(260px, 65%);
-  }
+    max-width: 500px;
 
-  .case-illustration {
-    width: min(250px, 60%);
-  }
+    margin: 10px auto 0;
 
-  .dialogue-panel {
-    min-height: 145px;
-    padding: 18px;
-    margin-top: 12px;
   }
 
   .argument-summary {
-    padding: 15px;
+
+    width: 100%;
+
   }
 
-  .next-button {
-    min-width: 125px;
+  .sheep-layout .speaker {
+
+    order: 1;
+
   }
+
+  .sheep-layout .argument-summary {
+
+    order: 2;
+
+  }
+
+  .wolf-layout .speaker {
+
+    order: 1;
+
+  }
+
+  .wolf-layout .argument-summary {
+
+    order: 2;
+
+  }
+
+  .incident-card {
+
+    padding: 20px;
+
+  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-  .intro-screen.active,
-  .animal.visible,
-  .dialogue-text.change {
-    animation: none;
+  *, *::before, *::after {
+
+    animation-duration: .01ms !important;
+
+    transition-duration: .01ms !important;
+
   }
 
-  .animal.visible {
-    opacity: 1;
-  }
 }
+
 </style>
+
 </head>
 
 <body>
 
-<!-- =========================
-     메인 화면
-========================= -->
+<div id="app">
 
-<main class="main-screen" id="mainScreen">
+<!-- 메인 화면 -->
 
-  <div class="sun"></div>
-  <div class="mountains"></div>
-  <div class="forest"></div>
+<section id="home" class="screen active">
 
-  <section class="title-area">
+  <div class="home-sun"></div>
 
-    <div class="title-icon">⚖</div>
+  <div class="home-mountain one"></div>
 
-    <h1 class="game-title">
-      The Wolves<br>
-      Sue the Sheep
-    </h1>
+  <div class="home-mountain two"></div>
 
-    <p class="subtitle">
-      자연이 인간을 상대로 법정에 선다면?
-    </p>
+  <div class="content">
 
-  </section>
+    <div class="eyebrow">SYNTAX HACKS 2026</div>
 
-  <section class="court-area">
+    <h1 class="home-title">THE WOLVES<br> SUE THE SHEEP</h1>
 
-    <div class="court">
+    <p class="home-subtitle">자연의 법정 · 생태계 재판</p>
 
-      <div class="court-roof"></div>
+    <div class="home-animals">
 
-      <div class="court-symbol">⚖</div>
+      <span>🐺</span>
 
-      <div class="columns">
-        <div class="column"></div>
-        <div class="column"></div>
-        <div class="column"></div>
-        <div class="column"></div>
-        <div class="column"></div>
-      </div>
-
-      <div class="court-steps"></div>
+      <span>🐑</span>
 
     </div>
 
-  </section>
+    <p>숲에서 벌어진 사건의 진실을 밝혀보세요.</p>
 
-  <section class="characters">
-    <div class="character">🐺</div>
-    <div class="character">🐑</div>
-  </section>
+    <div class="btn-row" style="justify-content:center">
 
-  <nav class="menu">
+      <button class="btn" onclick="go('intro1')">재판 시작하기</button>
 
-    <button class="menu-button primary"
-      onclick="startGame()">
-      ▶ 게임 시작
-    </button>
-
-    <button class="menu-button"
-      onclick="showHowToPlay()">
-      📖 게임 방법
-    </button>
-
-    <button class="menu-button"
-      onclick="showSettings()">
-      ⚙ 설정
-    </button>
-
-  </nav>
-
-  <div class="bottom-message">
-    🌿 당신의 판결을 기다립니다.
-  </div>
-
-</main>
-
-
-<!-- =========================
-     사건 소개 및 재판 화면
-========================= -->
-
-<section class="intro-screen" id="introScreen">
-
-  <header class="intro-header">
-
-    <button class="back-button"
-      onclick="goBack()">
-      ← 메인 화면
-    </button>
-
-    <span class="case-number">CASE 001</span>
-
-  </header>
-
-
-  <!-- 법정 장면 -->
-
-  <div class="scene case-mode" id="scene">
-
-    <div class="court-background">
-
-      <div class="wall-panel"></div>
-
-      <div class="window left"></div>
-      <div class="window right"></div>
-
-      <div class="judge-bench">
-        <div class="bench-front"></div>
-      </div>
-
-      <div class="floor"></div>
+      <button class="btn secondary" onclick="showHowToPlay()">게임 안내</button>
 
     </div>
-
-
-    <!-- 사건 안내 일러스트 -->
-
-    <div class="case-illustration">
-
-      <svg viewBox="0 0 300 220"
-        xmlns="http://www.w3.org/2000/svg">
-
-        <path d="M20 190 L20 85 L35 85 L35 190"
-          fill="#76533d"/>
-
-        <path d="M5 105 L27 40 L50 105 Z"
-          fill="#65845b"/>
-
-        <path d="M245 190 L245 75 L260 75 L260 190"
-          fill="#76533d"/>
-
-        <path d="M225 100 L252 28 L280 100 Z"
-          fill="#65845b"/>
-
-        <ellipse cx="150" cy="190" rx="125" ry="22"
-          fill="#91a47a"/>
-
-        <path d="M145 180 L145 115 L155 115 L155 180"
-          fill="#876247"/>
-
-        <path d="M115 130 L150 55 L185 130 Z"
-          fill="#78976a"/>
-
-        <path d="M90 185 Q75 160 60 175 Q72 193 90 185"
-          fill="#91a96f"/>
-
-        <path d="M90 185 Q100 158 115 170 Q108 188 90 185"
-          fill="#6f9360"/>
-
-        <path d="M210 185 Q195 160 180 175 Q192 193 210 185"
-          fill="#91a96f"/>
-
-        <path d="M210 185 Q220 158 235 170 Q228 188 210 185"
-          fill="#6f9360"/>
-
-      </svg>
-
-    </div>
-
-
-    <!-- 늑대 일러스트 -->
-
-    <div class="animal" id="wolfImage">
-
-      <svg viewBox="0 0 300 350"
-        xmlns="http://www.w3.org/2000/svg">
-
-        <!-- 꼬리 -->
-        <path d="M205 245 Q280 215 260 280 Q245 310 215 280"
-          fill="#68727c"
-          stroke="#414a55"
-          stroke-width="6"/>
-
-        <!-- 몸 -->
-        <path d="M75 205 Q55 260 78 325 L220 325
-          Q245 260 220 205 Q150 165 75 205"
-          fill="#78838d"
-          stroke="#414a55"
-          stroke-width="7"/>
-
-        <!-- 배 -->
-        <path d="M105 235 Q145 205 190 235
-          Q210 280 185 320 L115 320
-          Q90 280 105 235"
-          fill="#d8c9b8"/>
-
-        <!-- 귀 -->
-        <path d="M75 85 L62 12 L125 58 Z"
-          fill="#77838e"
-          stroke="#414a55"
-          stroke-width="7"/>
-
-        <path d="M225 85 L238 12 L175 58 Z"
-          fill="#77838e"
-          stroke="#414a55"
-          stroke-width="7"/>
-
-        <path d="M82 61 L77 31 L108 58 Z"
-          fill="#bd8d88"/>
-
-        <path d="M218 61 L223 31 L192 58 Z"
-          fill="#bd8d88"/>
-
-        <!-- 얼굴 -->
-        <ellipse cx="150" cy="125" rx="94" ry="91"
-          fill="#89939c"
-          stroke="#414a55"
-          stroke-width="7"/>
-
-        <!-- 눈 주변 -->
-        <path d="M75 112 Q110 75 137 115"
-          fill="#69747f"/>
-
-        <path d="M163 115 Q190 75 225 112"
-          fill="#69747f"/>
-
-        <!-- 눈 -->
-        <ellipse cx="115" cy="115" rx="9" ry="12"
-          fill="#f8e9c9"/>
-
-        <ellipse cx="185" cy="115" rx="9" ry="12"
-          fill="#f8e9c9"/>
-
-        <circle cx="117" cy="115" r="5"
-          fill="#28252b"/>
-
-        <circle cx="183" cy="115" r="5"
-          fill="#28252b"/>
-
-        <!-- 주둥이 -->
-        <path d="M100 145 Q150 105 200 145
-          Q195 205 150 207 Q105 205 100 145"
-          fill="#e2d7c9"
-          stroke="#414a55"
-          stroke-width="5"/>
-
-        <ellipse cx="150" cy="157" rx="16" ry="11"
-          fill="#343139"/>
-
-        <path d="M150 168 L150 181
-          M150 181 Q133 196 120 181
-          M150 181 Q167 196 180 181"
-          fill="none"
-          stroke="#414a55"
-          stroke-width="4"
-          stroke-linecap="round"/>
-
-        <!-- 옷깃 -->
-        <path d="M90 218 L150 250 L210 218
-          L195 280 L105 280 Z"
-          fill="#514267"
-          stroke="#393044"
-          stroke-width="5"/>
-
-      </svg>
-
-    </div>
-
-
-    <!-- 양 일러스트 -->
-
-    <div class="animal" id="sheepImage">
-
-      <svg viewBox="0 0 300 350"
-        xmlns="http://www.w3.org/2000/svg">
-
-        <!-- 몸 -->
-        <path d="M68 215 Q45 260 75 325
-          L225 325 Q255 260 225 215
-          Q150 170 68 215"
-          fill="#eee7d9"
-          stroke="#b6a99a"
-          stroke-width="6"/>
-
-        <!-- 다리 -->
-        <path d="M100 285 L100 335 L125 335 L130 285"
-          fill="#e9c9b2"
-          stroke="#a98e7b"
-          stroke-width="5"/>
-
-        <path d="M175 285 L175 335 L200 335 L200 285"
-          fill="#e9c9b2"
-          stroke="#a98e7b"
-          stroke-width="5"/>
-
-        <!-- 털 -->
-        <g fill="#fffaf0"
-          stroke="#c9bdad"
-          stroke-width="4">
-
-          <circle cx="100" cy="90" r="42"/>
-          <circle cx="150" cy="65" r="43"/>
-          <circle cx="200" cy="90" r="42"/>
-          <circle cx="78" cy="145" r="39"/>
-          <circle cx="222" cy="145" r="39"/>
-          <circle cx="110" cy="185" r="40"/>
-          <circle cx="190" cy="185" r="40"/>
-
-        </g>
-
-        <!-- 얼굴 -->
-        <ellipse cx="150" cy="130" rx="66" ry="82"
-          fill="#f0d6c2"
-          stroke="#b89d8b"
-          stroke-width="5"/>
-
-        <!-- 귀 -->
-        <ellipse cx="81" cy="125" rx="22" ry="12"
-          transform="rotate(-25 81 125)"
-          fill="#edc5b3"
-          stroke="#b89d8b"
-          stroke-width="4"/>
-
-        <ellipse cx="219" cy="125" rx="22" ry="12"
-          transform="rotate(25 219 125)"
-          fill="#edc5b3"
-          stroke="#b89d8b"
-          stroke-width="4"/>
-
-        <!-- 눈 -->
-        <ellipse cx="127" cy="125" rx="6" ry="9"
-          fill="#39323a"/>
-
-        <ellipse cx="173" cy="125" rx="6" ry="9"
-          fill="#39323a"/>
-
-        <!-- 볼 -->
-        <ellipse cx="112" cy="151" rx="12" ry="7"
-          fill="#e8a99e"/>
-
-        <ellipse cx="188" cy="151" rx="12" ry="7"
-          fill="#e8a99e"/>
-
-        <!-- 코와 입 -->
-        <path d="M142 145 Q150 137 158 145
-          Q156 156 150 157 Q144 156 142 145"
-          fill="#8c6869"/>
-
-        <path d="M150 157 L150 169
-          Q140 178 133 169
-          M150 169 Q160 178 167 169"
-          fill="none"
-          stroke="#805f5c"
-          stroke-width="3"
-          stroke-linecap="round"/>
-
-        <!-- 옷 -->
-        <path d="M90 220 Q150 245 210 220
-          L220 320 L80 320 Z"
-          fill="#a7b68e"
-          stroke="#738364"
-          stroke-width="5"/>
-
-        <path d="M150 250 L150 310"
-          stroke="#e9e0c9"
-          stroke-width="4"/>
-
-      </svg>
-
-    </div>
-
-  </div>
-
-
-  <!-- 대화창 -->
-
-  <div class="dialogue-panel">
-
-    <p class="speaker" id="speaker">
-      사건 안내
-    </p>
-
-    <p class="dialogue-text" id="dialogueText">
-      숲에 이상한 변화가 일어나고 있습니다.
-    </p>
-
-
-    <!-- 주장 및 반론 요약 -->
-
-    <div class="argument-summary" id="argumentSummary">
-
-      <h3 id="argumentTitle"></h3>
-
-      <p id="argumentDescription"></p>
-
-      <div class="issue-label">
-        핵심 쟁점
-      </div>
-
-      <ul id="argumentIssues"></ul>
-
-    </div>
-
-  </div>
-
-
-  <!-- 하단 버튼 -->
-
-  <div class="dialogue-footer">
-
-    <span class="progress-label" id="progressLabel">
-      INTRO 1 / 5
-    </span>
-
-    <button class="next-button"
-      id="nextButton"
-      onclick="nextDialogue()">
-      다음 →
-    </button>
 
   </div>
 
 </section>
 
+<!-- 인트로 1 : 황폐해진 초원 -->
 
-<!-- =========================
-     11. JavaScript
-========================= -->
+<section id="intro1" class="screen meadow-bg">
+
+  <div class="dead-tree left"></div>
+
+  <div class="dead-tree right"></div>
+
+  <div class="cracked-ground"></div>
+
+  <div class="content">
+
+    <div class="eyebrow">INTRODUCTION · 01</div>
+
+    <h2>숲에 무슨 일이 생긴 걸까요?</h2>
+
+    <div class="incident-card">
+
+      <p>
+
+        한때 푸른 풀과 나무가 가득했던 초원.
+
+        동물들은 풍요로운 자연 속에서 살아가고 있었습니다.
+
+      </p>
+
+      <p>
+
+        그러나 어느 날부터 초원의 모습이 달라지기 시작했습니다.
+
+        풀은 사라지고, 나무는 말라갔으며,
+
+        동물들이 살아갈 공간도 점점 줄어들었습니다.
+
+      </p>
+
+      <p>
+
+        이 변화의 책임을 두고 늑대와 양이 서로를 지목했습니다.
+
+        결국 두 동물은 자연의 법정에서 만나게 되었습니다.
+
+      </p>
+
+    </div>
+
+    <div class="btn-row" style="justify-content:center">
+
+      <button class="btn" onclick="go('intro2')">다음</button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 인트로 2 : 늑대 등장 -->
+
+<section id="intro2" class="screen meadow-bg">
+
+  <div class="dead-tree left"></div>
+
+  <div class="cracked-ground"></div>
+
+  <div class="content" style="text-align:center">
+
+    <div class="eyebrow">INTRODUCTION · 02</div>
+
+    <h2>늑대의 등장</h2>
+
+    <div class="character-scene">
+
+      <div>
+
+        <div class="animal angry">🐺</div>
+
+        <div class="character-caption">원고 · 늑대</div>
+
+      </div>
+
+    </div>
+
+    <div class="incident-card">
+
+      <p>
+
+        "숲이 이렇게 된 건 양들 때문이야!
+
+        양들이 풀을 지나치게 먹어 치우면서
+
+        초원이 황폐해진 거라고!"
+
+      </p>
+
+      <p>
+
+        늑대는 초원의 변화가 양들의 과도한 풀 섭취에서
+
+        비롯되었다고 주장했습니다.
+
+      </p>
+
+    </div>
+
+    <div class="btn-row" style="justify-content:center">
+
+      <button class="btn" onclick="go('intro3')">다음</button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 인트로 3 : 양 등장 -->
+
+<section id="intro3" class="screen meadow-bg">
+
+  <div class="dead-tree right"></div>
+
+  <div class="cracked-ground"></div>
+
+  <div class="content" style="text-align:center">
+
+    <div class="eyebrow">INTRODUCTION · 03</div>
+
+    <h2>양의 반박</h2>
+
+    <div class="character-scene">
+
+      <div>
+
+        <div class="animal worried">🐑</div>
+
+        <div class="character-caption">피고 · 양</div>
+
+      </div>
+
+    </div>
+
+    <div class="incident-card">
+
+      <p>
+
+        "그건 사실이 아니야!
+
+        우리만의 잘못이라고 할 수는 없어.
+
+        숲이 변한 데에는 다른 이유도 있을 거야!"
+
+      </p>
+
+      <p>
+
+        양은 초원의 황폐화가 자신들만의 책임은 아니라고
+
+        반박했습니다.
+
+      </p>
+
+    </div>
+
+    <div class="btn-row" style="justify-content:center">
+
+      <button class="btn" onclick="go('intro4')">다음</button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 인트로 4 : 여러 원인을 하나의 숲 배경에 표시 -->
+
+<section id="intro4" class="screen">
+
+  <div class="forest-layer">
+
+    <div class="forest-tree t1">🌲</div>
+
+    <div class="forest-tree t2">🥀</div>
+
+    <div class="forest-tree t3">🌳</div>
+
+    <div class="forest-tree t4">🪵</div>
+
+  </div>
+
+  <div class="content">
+
+    <div class="eyebrow">INTRODUCTION · 04</div>
+
+    <h2>숲의 변화, 정말 양들 때문일까요?</h2>
+
+    <p>
+
+      숲과 초원이 변화하는 데에는 다양한 원인이 작용할 수 있습니다.
+
+      이번 사건에서 살펴볼 주요 원인들을 확인해 봅시다.
+
+    </p>
+
+    <div class="cause-grid">
+
+      <div class="cause">
+
+        <div class="cause-icon">🐑</div>
+
+        <div>
+
+          <strong>초식동물의 과도한 섭식</strong>
+
+          <span>풀과 어린 식물이 지나치게 소비될 수 있습니다.</span>
+
+        </div>
+
+      </div>
+
+      <div class="cause">
+
+        <div class="cause-icon">🌡️</div>
+
+        <div>
+
+          <strong>기후 변화와 가뭄</strong>
+
+          <span>강수량과 기온 변화는 식물의 생장에 영향을 줍니다.</span>
+
+        </div>
+
+      </div>
+
+      <div class="cause">
+
+        <div class="cause-icon">🪓</div>
+
+        <div>
+
+          <strong>인간의 개발과 벌목</strong>
+
+          <span>서식지가 줄어들고 숲의 구조가 달라질 수 있습니다.</span>
+
+        </div>
+
+      </div>
+
+      <div class="cause">
+
+        <div class="cause-icon">🔥</div>
+
+        <div>
+
+          <strong>산불과 토양 황폐화</strong>
+
+          <span>식생과 토양 환경이 훼손될 수 있습니다.</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="btn-row">
+
+      <button class="btn" onclick="go('trialGuide')">재판 안내로 이동</button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 재판 안내 : 법정 배경 -->
+
+<section id="trialGuide" class="screen court-bg">
+
+  <div class="court-window"></div>
+
+  <div class="judge-bench"></div>
+
+  <div class="court-floor"></div>
+
+  <div class="content">
+
+    <div class="eyebrow">THE TRIAL BEGINS</div>
+
+    <h2>자연의 법정에 오신 것을 환영합니다.</h2>
+
+    <div class="panel">
+
+      <p>
+
+        이제 늑대와 양의 주장을 차례로 들어보겠습니다.
+
+        각자의 주장과 반론을 살펴본 뒤,
+
+        생태계 변화의 원인을 생각해 보세요.
+
+      </p>
+
+      <div class="trial-steps">
+
+        <div class="trial-step">
+
+          <b>01 · 원고</b>
+
+          늑대의 주장
+
+        </div>
+
+        <div class="trial-step">
+
+          <b>02 · 피고</b>
+
+          양의 반론
+
+        </div>
+
+        <div class="trial-step">
+
+          <b>03 · 확인</b>
+
+          양측 의견 정리
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="btn-row">
+
+      <button class="btn" onclick="startWolf()">재판 시작</button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 늑대의 주장 -->
+
+<section id="wolfArgument" class="screen court-bg">
+
+  <div class="court-window"></div>
+
+  <div class="judge-bench"></div>
+
+  <div class="court-floor"></div>
+
+  <div class="argument-layout wolf-layout">
+
+    <!-- 늑대 : 왼쪽, 오른쪽을 바라보는 방향 -->
+
+    <div class="speaker">
+
+      <div class="animal angry">🐺</div>
+
+      <div class="speaker-name">원고 · 늑대</div>
+
+      <div class="speech" id="wolfSpeech">
+
+        양들이 풀을 지나치게 먹어 치웠습니다.
+
+        초원이 황폐해진 것은 양들의 책임입니다!
+
+      </div>
+
+    </div>
+
+    <!-- 늑대 주장 정리 : 중앙~오른쪽 -->
+
+    <div class="argument-summary">
+
+      <div class="small-label">PLAINTIFF'S ARGUMENT</div>
+
+      <h2>늑대의 주장</h2>
+
+      <p class="summary-intro">
+
+        늑대는 초원의 황폐화가 양들의 행동에서 비롯되었다고 주장합니다.
+
+      </p>
+
+      <div class="argument-point">
+
+        <span class="point-number">1</span>
+
+        <div>
+
+          <strong>과도한 풀 섭취</strong><br>
+
+          양들이 풀을 지나치게 먹어 초원의 식물이 줄어들었다.
+
+        </div>
+
+      </div>
+
+      <div class="argument-point">
+
+        <span class="point-number">2</span>
+
+        <div>
+
+          <strong>식생 회복 방해</strong><br>
+
+          풀이 다시 자라기 전에 계속 소비되어 회복이 어려워졌다.
+
+        </div>
+
+      </div>
+
+      <div class="argument-point">
+
+        <span class="point-number">3</span>
+
+        <div>
+
+          <strong>생태계 균형의 변화</strong><br>
+
+          초식동물의 수와 섭식 활동이 식물의 생장에 영향을 주었다.
+
+        </div>
+
+      </div>
+
+      <div class="argument-footer">
+
+        <button class="btn" onclick="startSheep()">양의 반론 듣기</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 양의 반론 -->
+
+<section id="sheepArgument" class="screen court-bg">
+
+  <div class="court-window"></div>
+
+  <div class="judge-bench"></div>
+
+  <div class="court-floor"></div>
+
+  <div class="argument-layout sheep-layout">
+
+    <!-- 양 반론 정리 : 왼쪽~중앙 -->
+
+    <div class="argument-summary">
+
+      <div class="small-label">DEFENDANT'S REBUTTAL</div>
+
+      <h2>양의 반론</h2>
+
+      <p class="summary-intro">
+
+        양은 초원의 변화가 여러 환경적 요인과 관련되어 있다고 반박합니다.
+
+      </p>
+
+      <div class="argument-point">
+
+        <span class="point-number">1</span>
+
+        <div>
+
+          <strong>기후와 가뭄</strong><br>
+
+          강수량 부족과 기온 변화가 식물의 생장을 방해했을 수 있다.
+
+        </div>
+
+      </div>
+
+      <div class="argument-point">
+
+        <span class="point-number">2</span>
+
+        <div>
+
+          <strong>인간의 영향</strong><br>
+
+          개발과 벌목으로 서식지와 식물의 생육 공간이 줄어들 수 있다.
+
+        </div>
+
+      </div>
+
+      <div class="argument-point">
+
+        <span class="point-number">3</span>
+
+        <div>
+
+          <strong>복합적인 원인</strong><br>
+
+          생태계 변화는 한 가지 원인만으로 설명하기 어렵다.
+
+        </div>
+
+      </div>
+
+      <div class="argument-footer">
+
+        <button class="btn" onclick="go('complete')">주장과 반론 확인 완료</button>
+
+      </div>
+
+    </div>
+
+    <!-- 양 : 오른쪽, 왼쪽을 바라보는 방향 -->
+
+    <div class="speaker">
+
+      <div class="animal worried">🐑</div>
+
+      <div class="speaker-name">피고 · 양</div>
+
+      <div class="speech" id="sheepSpeech">
+
+        우리만의 잘못이라고 할 수는 없습니다.
+
+        기후 변화와 인간의 활동도 숲에 영향을 주었을 수 있습니다!
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 주장 및 반론 확인 완료 -->
+
+<section id="complete" class="screen court-bg">
+
+  <div class="court-window"></div>
+
+  <div class="judge-bench"></div>
+
+  <div class="court-floor"></div>
+
+  <div class="content">
+
+    <div class="complete-card">
+
+      <div class="complete-symbol">⚖️</div>
+
+      <div class="eyebrow">TRIAL PREPARATION COMPLETE</div>
+
+      <h2>양측의 주장을 모두 확인했습니다.</h2>
+
+      <p>
+
+        늑대는 양들의 과도한 섭식이 초원 황폐화의 원인이라고 주장했습니다.
+
+      </p>
+
+      <p>
+
+        양은 기후 변화, 인간의 활동 등 여러 요인이
+
+        생태계 변화에 영향을 주었을 수 있다고 반박했습니다.
+
+      </p>
+
+      <p>
+
+        이제 양측의 주장을 바탕으로 생태계 변화의 원인을
+
+        더 깊이 살펴볼 준비가 되었습니다.
+
+      </p>
+
+      <div class="btn-row" style="justify-content:center">
+
+        <button class="btn" onclick="go('home')">메인 화면으로</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+</div>
 
 <script>
 
-/* 화면 요소 */
+/* 화면 전환 */
 
-const mainScreen =
-  document.getElementById("mainScreen");
+function go(screenId) {
 
-const introScreen =
-  document.getElementById("introScreen");
+  document.querySelectorAll(".screen").forEach(screen => {
 
-const scene =
-  document.getElementById("scene");
-
-const wolfImage =
-  document.getElementById("wolfImage");
-
-const sheepImage =
-  document.getElementById("sheepImage");
-
-const speaker =
-  document.getElementById("speaker");
-
-const dialogueText =
-  document.getElementById("dialogueText");
-
-const progressLabel =
-  document.getElementById("progressLabel");
-
-const nextButton =
-  document.getElementById("nextButton");
-
-const argumentSummary =
-  document.getElementById("argumentSummary");
-
-
-/* =========================
-   12. 사건 소개 대사
-========================= */
-
-const dialogues = [
-
-  {
-    type: "case",
-
-    speaker: "사건 안내",
-
-    text:
-      "한때 울창했던 숲에 이상한 변화가 일어나고 있습니다. " +
-      "푸른 초원은 점점 황폐해지고 어린 나무들은 자취를 감추었습니다."
-  },
-
-  {
-    type: "wolf",
-
-    speaker: "늑대 · 원고",
-
-    text:
-      "양들이 지나간 자리에는 풀 한 포기 남지 않았습니다. " +
-      "무분별한 방목으로 숲의 균형이 무너지고 있습니다!"
-  },
-
-  {
-    type: "sheep",
-
-    speaker: "양 · 피고",
-
-    text:
-      "모든 책임을 우리에게 돌리지 마세요! " +
-      "숲을 훼손한 것이 정말 우리뿐인가요?"
-  },
-
-  {
-    type: "case",
-
-    speaker: "사건 안내",
-
-    text:
-      "숲의 변화에는 여러 원인이 있을 수 있습니다. " +
-      "과도한 방목뿐 아니라 서식지 파괴와 인간의 개발도 살펴봐야 합니다."
-  },
-
-  {
-    type: "case",
-
-    speaker: "재판 안내",
-
-    text:
-      "이제 양측의 주장을 자세히 확인할 차례입니다. " +
-      "어느 한쪽의 말만 믿지 말고 증거를 바탕으로 판단해 주세요."
-  }
-
-];
-
-let dialogueIndex = 0;
-
-
-/* =========================
-   13. 주장 및 반론 데이터
-========================= */
-
-let argumentMode = false;
-let argumentIndex = 0;
-
-const argumentsData = [
-
-  {
-    type: "wolf",
-
-    speaker: "늑대 · 원고의 주장",
-
-    text:
-      "양들의 과도한 방목으로 숲의 식생이 훼손되고 있습니다. " +
-      "어린 나무가 자라지 못하고 초원의 회복도 어려워졌습니다. " +
-      "이대로라면 숲에 의존하는 다른 동물들도 살아가기 어려워질 것입니다.",
-
-    title: "늑대 측 주장",
-
-    description:
-      "늑대는 양들의 방목 활동이 숲의 식물과 어린 나무에 부담을 주었으며, " +
-      "이러한 변화가 생태계 전체에 영향을 미쳤다고 주장합니다.",
-
-    issues: [
-      "과도한 방목이 식생에 미치는 영향",
-      "어린 나무와 초원의 회복 가능성",
-      "다른 동물들의 서식 환경 변화"
-    ]
-
-  },
-
-  {
-    type: "sheep",
-
-    speaker: "양 · 피고의 반론",
-
-    text:
-      "숲이 변한 책임을 우리에게만 돌리는 것은 부당합니다. " +
-      "사람들의 개발로 숲의 면적이 줄어들었고, " +
-      "기후와 환경도 달라졌습니다. 다른 원인도 함께 조사해야 합니다.",
-
-    title: "양 측 반론",
-
-    description:
-      "양은 숲의 훼손이 단일한 원인으로 발생한 것이 아니며, " +
-      "인간의 개발과 환경 변화 등 다양한 요인을 함께 고려해야 한다고 반박합니다.",
-
-    issues: [
-      "인간의 개발이 숲에 미친 영향",
-      "기후 및 환경 변화의 책임",
-      "숲 훼손의 원인을 한쪽에만 돌릴 수 있는가?"
-    ]
-
-  }
-
-];
-
-
-/* =========================
-   14. 장면 변경
-========================= */
-
-function changeScene(type) {
-
-  wolfImage.classList.remove("visible");
-  sheepImage.classList.remove("visible");
-
-  // 애니메이션 재시작
-  void wolfImage.offsetWidth;
-
-  scene.classList.toggle(
-    "case-mode",
-    type === "case"
-  );
-
-  if (type === "wolf") {
-    wolfImage.classList.add("visible");
-  }
-
-  if (type === "sheep") {
-    sheepImage.classList.add("visible");
-  }
-
-}
-
-
-/* =========================
-   15. 사건 소개 표시
-========================= */
-
-function showDialogue() {
-
-  const current = dialogues[dialogueIndex];
-
-  changeScene(current.type);
-
-  speaker.textContent = current.speaker;
-
-  dialogueText.classList.remove("change");
-
-  void dialogueText.offsetWidth;
-
-  dialogueText.textContent = current.text;
-
-  dialogueText.classList.add("change");
-
-  progressLabel.textContent =
-    `INTRO ${dialogueIndex + 1} / ${dialogues.length}`;
-
-  nextButton.textContent =
-    dialogueIndex === dialogues.length - 1
-      ? "다음 단계 →"
-      : "다음 →";
-
-}
-
-
-/* =========================
-   16. 게임 시작
-========================= */
-
-function startGame() {
-
-  mainScreen.style.display = "none";
-
-  introScreen.classList.add("active");
-
-  dialogueIndex = 0;
-  argumentIndex = 0;
-  argumentMode = false;
-
-  argumentSummary.classList.remove("visible");
-
-  nextButton.onclick = nextDialogue;
-
-  showDialogue();
-
-}
-
-
-/* =========================
-   17. 사건 소개 다음 단계
-========================= */
-
-function nextDialogue() {
-
-  if (argumentMode) {
-    nextArgument();
-    return;
-  }
-
-  if (dialogueIndex < dialogues.length - 1) {
-
-    dialogueIndex++;
-
-    showDialogue();
-
-  } else {
-
-    startArguments();
-
-  }
-
-}
-
-
-/* =========================
-   18. 주장 및 반론 화면
-========================= */
-
-function showArgument() {
-
-  const current = argumentsData[argumentIndex];
-
-  changeScene(current.type);
-
-  speaker.textContent = current.speaker;
-
-  dialogueText.classList.remove("change");
-
-  void dialogueText.offsetWidth;
-
-  dialogueText.textContent = current.text;
-
-  dialogueText.classList.add("change");
-
-
-  // 주장 제목
-
-  document.getElementById("argumentTitle")
-    .textContent = current.title;
-
-
-  // 주장 설명
-
-  document.getElementById("argumentDescription")
-    .textContent = current.description;
-
-
-  // 핵심 쟁점
-
-  const issueList =
-    document.getElementById("argumentIssues");
-
-  issueList.innerHTML = "";
-
-  current.issues.forEach(issue => {
-
-    const li = document.createElement("li");
-
-    li.textContent = issue;
-
-    issueList.appendChild(li);
+    screen.classList.remove("active");
 
   });
 
+  const target = document.getElementById(screenId);
 
-  // 요약 카드 애니메이션
+  if (target) {
 
-  argumentSummary.classList.remove("visible");
+    target.classList.add("active");
 
-  void argumentSummary.offsetWidth;
-
-  argumentSummary.classList.add("visible");
-
-
-  // 진행 상태
-
-  progressLabel.textContent =
-    argumentIndex === 0
-      ? "PLAINTIFF · WOLF"
-      : "DEFENDANT · SHEEP";
-
-
-  // 다음 버튼
-
-  nextButton.textContent =
-    argumentIndex === 0
-      ? "양의 반론 듣기 →"
-      : "확인 완료 ✓";
-
-}
-
-
-/* =========================
-   19. 사건 소개에서 주장으로
-========================= */
-
-function startArguments() {
-
-  argumentMode = true;
-
-  argumentIndex = 0;
-
-  showArgument();
-
-}
-
-
-/* =========================
-   20. 다음 주장
-========================= */
-
-function nextArgument() {
-
-  if (argumentIndex === 0) {
-
-    argumentIndex = 1;
-
-    showArgument();
-
-  } else {
-
-    speaker.textContent = "주장 및 반론 확인 완료";
-
-    dialogueText.classList.remove("change");
-
-    void dialogueText.offsetWidth;
-
-    dialogueText.textContent =
-      "늑대와 양의 입장을 모두 확인했습니다. " +
-      "이제 양측의 주장을 뒷받침할 증거를 살펴볼 차례입니다.";
-
-    dialogueText.classList.add("change");
-
-    argumentSummary.classList.remove("visible");
-
-    progressLabel.textContent =
-      "ARGUMENTS COMPLETE";
-
-    nextButton.textContent =
-      "메인 화면으로";
-
-    nextButton.onclick = goBack;
+    window.scrollTo(0, 0);
 
   }
 
 }
 
+/* 재판 시작 */
 
-/* =========================
-   21. 메인 화면 복귀
-========================= */
+function startWolf() {
 
-function goBack() {
-
-  introScreen.classList.remove("active");
-
-  mainScreen.style.display = "flex";
-
-  argumentMode = false;
-
-  argumentSummary.classList.remove("visible");
-
-  nextButton.onclick = nextDialogue;
+  go("wolfArgument");
 
 }
 
+/* 늑대의 주장 다음에 양의 반론 */
 
-/* =========================
-   22. 기타 메뉴
-========================= */
+function startSheep() {
+
+  go("sheepArgument");
+
+}
+
+/* 게임 안내 */
 
 function showHowToPlay() {
 
   alert(
-    "게임 방법\n\n" +
-    "1. 사건 소개를 확인합니다.\n" +
-    "2. 양측의 주장을 듣습니다.\n" +
-    "3. 증거를 확인합니다.\n" +
-    "4. AI 분석을 참고합니다.\n" +
-    "5. 최종 판결을 내립니다."
-  );
 
-}
+    "게임 안내\n\n" +
 
-function showSettings() {
+    "1. 사건의 배경을 확인합니다.\n" +
 
-  alert(
-    "설정 기능은 추후 추가할 예정입니다."
+    "2. 늑대의 주장을 살펴봅니다.\n" +
+
+    "3. 양의 반론을 살펴봅니다.\n" +
+
+    "4. 양측의 의견을 비교합니다."
+
   );
 
 }
@@ -1575,4 +1923,5 @@ function showSettings() {
 </script>
 
 </body>
+
 </html>

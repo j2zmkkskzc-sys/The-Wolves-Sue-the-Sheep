@@ -1,4 +1,549 @@
-function startGame() {
-  mainScreen.style.display = "none";
-  introScreen.classList.add("active");
-}
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Wolves Sue the Sheep</title>
+
+  <!-- =========================
+       CSS : 화면 디자인
+  ========================== -->
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Pretendard", "Noto Sans KR", sans-serif;
+      background: #dce8e9;
+      color: #302b3c;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* 메인 화면 전체 */
+    .main-screen {
+      min-height: 100vh;
+      min-height: 100svh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+      background:
+        linear-gradient(
+          to bottom,
+          rgba(190, 218, 239, 0.15),
+          rgba(178, 204, 166, 0.4)
+        ),
+        linear-gradient(
+          #a8c9e9 0%,
+          #e4e8ed 48%,
+          #b8ce9e 100%
+        );
+    }
+
+    /* 배경 장식 */
+    .sun {
+      position: absolute;
+      top: 12%;
+      right: 13%;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: #fff0c7;
+      opacity: 0.8;
+    }
+
+    .mountains {
+      position: absolute;
+      bottom: 19%;
+      width: 120%;
+      height: 35%;
+      background: #829c9a;
+      clip-path: polygon(
+        0 100%, 15% 20%, 28% 70%,
+        45% 5%, 62% 72%, 78% 18%,
+        100% 100%
+      );
+      opacity: 0.55;
+    }
+
+    .forest {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 28%;
+      background: #78966d;
+      clip-path: polygon(
+        0 35%, 10% 15%, 20% 35%,
+        30% 10%, 40% 35%, 50% 12%,
+        60% 35%, 70% 10%, 80% 35%,
+        90% 15%, 100% 35%, 100% 100%, 0 100%
+      );
+    }
+
+    /* 상단 배지 */
+    .event-label {
+      position: absolute;
+      top: 22px;
+      left: 24px;
+      padding: 10px 18px;
+      background: rgba(48, 43, 60, 0.65);
+      color: white;
+      border-radius: 30px;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+
+    .info-button {
+      position: absolute;
+      top: 22px;
+      right: 24px;
+      width: 40px;
+      height: 40px;
+      border: 2px solid white;
+      border-radius: 50%;
+      background: rgba(48, 43, 60, 0.25);
+      color: white;
+      font-size: 22px;
+    }
+
+    /* 타이틀 */
+    .title-area {
+      z-index: 2;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .title-icon {
+      font-size: 48px;
+      margin-bottom: 8px;
+    }
+
+    .game-title {
+      color: #39304d;
+      font-family: Georgia, serif;
+      font-size: clamp(35px, 7vw, 68px);
+      font-weight: bold;
+      line-height: 1.05;
+      text-shadow: 2px 3px 0 rgba(255,255,255,0.5);
+    }
+
+    .subtitle {
+      margin-top: 18px;
+      font-size: clamp(13px, 2.5vw, 19px);
+      font-weight: 600;
+      color: #51475b;
+    }
+
+    /* 법원 건물 */
+    .court-area {
+      position: relative;
+      z-index: 2;
+      width: min(480px, 90vw);
+      height: 230px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .court {
+      width: 85%;
+      height: 180px;
+      background: #eadccf;
+      border: 5px solid #bba99f;
+      border-radius: 12px 12px 3px 3px;
+      box-shadow: 0 10px 0 rgba(75, 71, 72, 0.15);
+      position: relative;
+      text-align: center;
+      padding-top: 18px;
+    }
+
+    .court-roof {
+      position: absolute;
+      top: -43px;
+      left: -5%;
+      width: 110%;
+      height: 50px;
+      background: #d9c7ba;
+      border: 5px solid #bba99f;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+
+    .court-symbol {
+      font-size: 36px;
+      color: #62516b;
+      margin-top: 10px;
+    }
+
+    .columns {
+      display: flex;
+      justify-content: space-evenly;
+      height: 90px;
+      margin-top: 12px;
+    }
+
+    .column {
+      width: 23px;
+      background: #fff5e9;
+      border: 2px solid #c8b7a8;
+      border-radius: 5px;
+    }
+
+    .court-steps {
+      position: absolute;
+      bottom: -40px;
+      left: -8%;
+      width: 116%;
+      height: 35px;
+      background: #cdb9aa;
+      border: 3px solid #b7a496;
+    }
+
+    /* 캐릭터 */
+    .characters {
+      position: absolute;
+      z-index: 3;
+      bottom: 13%;
+      width: min(1000px, 95%);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+
+    .character {
+      font-size: clamp(75px, 15vw, 150px);
+      filter: drop-shadow(4px 7px 3px rgba(0,0,0,0.15));
+    }
+
+    /* 메뉴 */
+    .menu {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: -15px;
+      width: min(310px, 85vw);
+    }
+
+    .menu-button {
+      width: 100%;
+      min-height: 54px;
+      border-radius: 35px;
+      border: 2px solid #b9a7a0;
+      background: #fff1df;
+      color: #40364b;
+      font-size: 17px;
+      font-weight: bold;
+      box-shadow: 0 4px 0 rgba(73, 59, 62, 0.15);
+    }
+
+    .menu-button.primary {
+      min-height: 65px;
+      background: #514267;
+      border: 3px solid #e9d8c8;
+      color: white;
+      font-size: 21px;
+    }
+
+    .menu-button:focus-visible,
+    .info-button:focus-visible {
+      outline: 3px solid #f0b84f;
+      outline-offset: 4px;
+    }
+
+    /* 하단 문구 */
+    .bottom-message {
+      position: absolute;
+      z-index: 4;
+      bottom: 20px;
+      left: 20px;
+      padding: 13px 18px;
+      border-radius: 20px;
+      color: white;
+      background: rgba(48, 43, 60, 0.7);
+      font-size: 13px;
+    }
+
+    /* 사건 소개 화면 */
+    .intro-screen {
+      display: none;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 45px 20px;
+      background: #e9e2d9;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .intro-screen.active {
+      display: flex;
+      animation: introAppear 0.8s ease both;
+    }
+
+    @keyframes introAppear {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .intro-card {
+      width: min(650px, 100%);
+      padding: 30px;
+      background: #fffaf3;
+      border: 2px solid #cdbdaf;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(60, 45, 45, 0.12);
+    }
+
+    .intro-card h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(27px, 5vw, 40px);
+      color: #514267;
+      margin-bottom: 20px;
+    }
+
+    .intro-characters {
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      font-size: 75px;
+      margin: 20px 0;
+    }
+
+    .intro-text {
+      line-height: 1.8;
+      color: #51475b;
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    .back-button {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 25px;
+      background: #514267;
+      color: white;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .event-label {
+        top: 14px;
+        left: 12px;
+        font-size: 11px;
+      }
+
+      .info-button {
+        top: 14px;
+        right: 12px;
+      }
+
+      .title-area {
+        margin-top: 45px;
+      }
+
+      .court-area {
+        height: 190px;
+      }
+
+      .characters {
+        bottom: 15%;
+      }
+
+      .bottom-message {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================
+       HTML : 메인 화면
+  ========================== -->
+
+  <main class="main-screen" id="mainScreen">
+
+    <div class="sun"></div>
+    <div class="mountains"></div>
+    <div class="forest"></div>
+
+    <div class="event-label">
+      ⚖ Syntax Hacks 2026
+    </div>
+
+    <button class="info-button" onclick="showInfo()" aria-label="게임 정보">
+      i
+    </button>
+
+    <section class="title-area">
+      <div class="title-icon">⚖</div>
+
+      <h1 class="game-title">
+        The Wolves<br>
+        Sue the Sheep
+      </h1>
+
+      <p class="subtitle">
+        자연이 인간을 상대로 법정에 선다면?
+      </p>
+    </section>
+
+    <section class="court-area">
+      <div class="court">
+        <div class="court-roof"></div>
+        <div class="court-symbol">⚖</div>
+
+        <div class="columns">
+          <div class="column"></div>
+          <div class="column"></div>
+          <div class="column"></div>
+          <div class="column"></div>
+          <div class="column"></div>
+        </div>
+
+        <div class="court-steps"></div>
+      </div>
+    </section>
+
+    <section class="characters">
+      <div class="character" aria-label="늑대">🐺</div>
+      <div class="character" aria-label="양">🐑</div>
+    </section>
+
+    <nav class="menu">
+      <button
+        class="menu-button primary"
+        onclick="startGame()">
+        ▶ 게임 시작
+      </button>
+
+      <button
+        class="menu-button"
+        onclick="showHowToPlay()">
+        📖 게임 방법
+      </button>
+
+      <button
+        class="menu-button"
+        onclick="showSettings()">
+        ⚙ 설정
+      </button>
+    </nav>
+
+    <div class="bottom-message">
+      🌿 멸종 위기의 숲을 지키기 위한<br>
+      당신의 판결을 기다립니다.
+    </div>
+
+  </main>
+
+
+  <!-- =========================
+       HTML : 사건 소개 화면
+       다음 개발 단계의 임시 화면
+  ========================== -->
+
+  <section class="intro-screen" id="introScreen">
+
+    <div class="intro-card">
+
+      <h2>THE FIRST CASE</h2>
+
+      <p>첫 번째 사건이 도착했습니다.</p>
+
+      <div class="intro-characters">
+        <span>🐺</span>
+        <span>🐑</span>
+      </div>
+
+      <h3>늑대 vs 양</h3>
+
+      <p class="intro-text">
+        숲의 균형이 무너지고 있습니다.<br>
+        늑대는 양을 상대로 소송을 제기했습니다.<br>
+        양측의 주장을 듣고 사건의 진실을 밝혀주세요.
+      </p>
+
+      <button class="back-button" onclick="goBack()">
+        메인 화면으로
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       JavaScript : 버튼 기능
+  ========================== -->
+
+  <script>
+
+    const mainScreen = document.getElementById("mainScreen");
+    const introScreen = document.getElementById("introScreen");
+
+    // 게임 시작
+    function startGame() {
+      mainScreen.style.display = "none";
+      introScreen.classList.add("active");
+    }
+
+    // 메인 화면으로 돌아가기
+    function goBack() {
+      introScreen.classList.remove("active");
+      mainScreen.style.display = "flex";
+    }
+
+    // 게임 정보
+    function showInfo() {
+      alert(
+        "The Wolves Sue the Sheep\n\n" +
+        "자연과 생태계의 갈등을 다루는 법정 시뮬레이션 게임입니다."
+      );
+    }
+
+    // 게임 방법
+    function showHowToPlay() {
+      alert(
+        "게임 방법\n\n" +
+        "1. 사건을 확인합니다.\n" +
+        "2. 양측의 주장을 듣습니다.\n" +
+        "3. 증거를 확인합니다.\n" +
+        "4. AI 분석을 참고합니다.\n" +
+        "5. 최종 판결을 내립니다."
+      );
+    }
+
+    // 설정
+    function showSettings() {
+      alert("설정 기능은 추후 추가할 예정입니다.");
+    }
+
+  </script>
+
+</body>
+</html>
+
+

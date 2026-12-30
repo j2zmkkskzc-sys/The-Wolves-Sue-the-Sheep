@@ -8,7 +8,7 @@
 
 <style>
 /* =========================
-   기본 설정
+   1. 기본 설정
 ========================= */
 
 * {
@@ -28,7 +28,7 @@ button {
 }
 
 /* =========================
-   메인 화면
+   2. 메인 화면
 ========================= */
 
 .main-screen {
@@ -230,7 +230,7 @@ button {
 }
 
 /* =========================
-   사건 소개 화면
+   3. 사건 소개 화면
 ========================= */
 
 .intro-screen {
@@ -283,7 +283,9 @@ button {
   text-shadow: 0 1px 4px #55483f;
 }
 
-/* 장면 전체 */
+/* =========================
+   4. 법정 장면
+========================= */
 
 .scene {
   position: relative;
@@ -297,8 +299,6 @@ button {
   box-shadow: 0 12px 30px rgba(54,40,35,0.18);
   background: #d5b99c;
 }
-
-/* 법정 일러스트 배경 */
 
 .court-background {
   position: absolute;
@@ -320,7 +320,24 @@ button {
     );
 }
 
-/* 법정 창문 */
+/* 법정 벽 */
+
+.wall-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 55%;
+  border-bottom: 13px solid #8b6651;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 18%,
+      rgba(111,77,57,0.15) 18.2% 18.6%
+    );
+}
+
+/* 창문 */
 
 .window {
   position: absolute;
@@ -359,23 +376,6 @@ button {
   background: #8b6651;
 }
 
-/* 법정 벽 */
-
-.wall-panel {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 55%;
-  border-bottom: 13px solid #8b6651;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 18%,
-      rgba(111,77,57,0.15) 18.2% 18.6%
-    );
-}
-
 /* 판사석 */
 
 .judge-bench {
@@ -411,7 +411,7 @@ button {
   border: 4px solid #583b30;
 }
 
-/* 법정 바닥 */
+/* 바닥 */
 
 .floor {
   position: absolute;
@@ -437,22 +437,30 @@ button {
   background: rgba(74,46,31,0.25);
 }
 
-/* 법정 장식 */
+/* =========================
+   5. 사건 안내 일러스트
+========================= */
 
-.wall-decoration {
+.case-illustration {
   position: absolute;
-  top: 8%;
+  z-index: 2;
+  bottom: 7%;
   left: 50%;
   transform: translateX(-50%);
-  color: #f6e1b8;
-  font-family: Georgia, serif;
-  font-size: clamp(13px, 2vw, 20px);
-  letter-spacing: 5px;
-  white-space: nowrap;
+  width: min(310px, 55%);
+  display: none;
+}
+
+.scene.case-mode .case-illustration {
+  display: block;
+}
+
+.case-illustration svg {
+  width: 100%;
 }
 
 /* =========================
-   캐릭터 일러스트
+   6. 캐릭터 일러스트
 ========================= */
 
 .animal {
@@ -476,6 +484,7 @@ button {
     opacity: 0;
     transform: translate(-50%, 35px);
   }
+
   to {
     opacity: 1;
     transform: translate(-50%, 0);
@@ -489,37 +498,14 @@ button {
   overflow: visible;
 }
 
-/* 사건 안내 장면 */
+/* 사건 안내 장면에서는 캐릭터 숨김 */
 
 .scene.case-mode .animal {
   display: none !important;
 }
 
-.scene.case-mode .wall-decoration {
-  font-size: clamp(16px, 3vw, 25px);
-  letter-spacing: 3px;
-}
-
-.case-illustration {
-  position: absolute;
-  z-index: 2;
-  bottom: 7%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(310px, 55%);
-  display: none;
-}
-
-.scene.case-mode .case-illustration {
-  display: block;
-}
-
-.case-illustration svg {
-  width: 100%;
-}
-
 /* =========================
-   대화창
+   7. 대화창
 ========================= */
 
 .dialogue-panel {
@@ -558,13 +544,61 @@ button {
     opacity: 0;
     transform: translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* 하단 버튼 */
+/* =========================
+   8. 주장 및 반론 요약 카드
+========================= */
+
+.argument-summary {
+  display: none;
+  margin-top: 20px;
+  padding: 18px;
+  background: #f2eadc;
+  border: 1px solid #d8c5ad;
+  border-radius: 15px;
+  animation: textAppear 0.5s ease both;
+}
+
+.argument-summary.visible {
+  display: block;
+}
+
+.argument-summary h3 {
+  font-size: 17px;
+  color: #59445a;
+  margin-bottom: 10px;
+}
+
+.argument-summary p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #594f4b;
+}
+
+.issue-label {
+  margin-top: 16px;
+  margin-bottom: 8px;
+  color: #8a674e;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.argument-summary ul {
+  padding-left: 20px;
+  color: #51475b;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* =========================
+   9. 하단 버튼
+========================= */
 
 .dialogue-footer {
   position: relative;
@@ -595,10 +629,11 @@ button {
 }
 
 /* =========================
-   모바일 대응
+   10. 모바일 및 iPad 대응
 ========================= */
 
 @media (max-width: 600px) {
+
   .title-area {
     margin-top: 35px;
   }
@@ -649,12 +684,17 @@ button {
     margin-top: 12px;
   }
 
+  .argument-summary {
+    padding: 15px;
+  }
+
   .next-button {
     min-width: 125px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .intro-screen.active,
   .animal.visible,
   .dialogue-text.change {
@@ -681,6 +721,7 @@ button {
   <div class="forest"></div>
 
   <section class="title-area">
+
     <div class="title-icon">⚖</div>
 
     <h1 class="game-title">
@@ -691,11 +732,15 @@ button {
     <p class="subtitle">
       자연이 인간을 상대로 법정에 선다면?
     </p>
+
   </section>
 
   <section class="court-area">
+
     <div class="court">
+
       <div class="court-roof"></div>
+
       <div class="court-symbol">⚖</div>
 
       <div class="columns">
@@ -707,7 +752,9 @@ button {
       </div>
 
       <div class="court-steps"></div>
+
     </div>
+
   </section>
 
   <section class="characters">
@@ -716,17 +763,22 @@ button {
   </section>
 
   <nav class="menu">
-    <button class="menu-button primary" onclick="startGame()">
+
+    <button class="menu-button primary"
+      onclick="startGame()">
       ▶ 게임 시작
     </button>
 
-    <button class="menu-button" onclick="showHowToPlay()">
+    <button class="menu-button"
+      onclick="showHowToPlay()">
       📖 게임 방법
     </button>
 
-    <button class="menu-button" onclick="showSettings()">
+    <button class="menu-button"
+      onclick="showSettings()">
       ⚙ 설정
     </button>
+
   </nav>
 
   <div class="bottom-message">
@@ -737,91 +789,107 @@ button {
 
 
 <!-- =========================
-     사건 소개 화면
+     사건 소개 및 재판 화면
 ========================= -->
 
 <section class="intro-screen" id="introScreen">
 
   <header class="intro-header">
-    <button class="back-button" onclick="goBack()">
+
+    <button class="back-button"
+      onclick="goBack()">
       ← 메인 화면
     </button>
 
     <span class="case-number">CASE 001</span>
+
   </header>
+
+
+  <!-- 법정 장면 -->
 
   <div class="scene case-mode" id="scene">
 
-    <!-- 법정 배경 -->
     <div class="court-background">
+
       <div class="wall-panel"></div>
 
       <div class="window left"></div>
       <div class="window right"></div>
-
-      <div class="wall-decoration">
-        THE COURT OF NATURE
-      </div>
 
       <div class="judge-bench">
         <div class="bench-front"></div>
       </div>
 
       <div class="floor"></div>
+
     </div>
 
-    <!-- 사건 안내용 일러스트 -->
+
+    <!-- 사건 안내 일러스트 -->
+
     <div class="case-illustration">
+
       <svg viewBox="0 0 300 220"
         xmlns="http://www.w3.org/2000/svg">
 
-        <!-- 숲과 나무 -->
         <path d="M20 190 L20 85 L35 85 L35 190"
           fill="#76533d"/>
+
         <path d="M5 105 L27 40 L50 105 Z"
           fill="#65845b"/>
+
         <path d="M245 190 L245 75 L260 75 L260 190"
           fill="#76533d"/>
+
         <path d="M225 100 L252 28 L280 100 Z"
           fill="#65845b"/>
 
-        <!-- 땅 -->
         <ellipse cx="150" cy="190" rx="125" ry="22"
           fill="#91a47a"/>
 
-        <!-- 작은 나무 -->
         <path d="M145 180 L145 115 L155 115 L155 180"
           fill="#876247"/>
+
         <path d="M115 130 L150 55 L185 130 Z"
           fill="#78976a"/>
 
-        <!-- 새싹 -->
         <path d="M90 185 Q75 160 60 175 Q72 193 90 185"
           fill="#91a96f"/>
+
         <path d="M90 185 Q100 158 115 170 Q108 188 90 185"
           fill="#6f9360"/>
 
         <path d="M210 185 Q195 160 180 175 Q192 193 210 185"
           fill="#91a96f"/>
+
         <path d="M210 185 Q220 158 235 170 Q228 188 210 185"
           fill="#6f9360"/>
 
       </svg>
+
     </div>
 
+
     <!-- 늑대 일러스트 -->
+
     <div class="animal" id="wolfImage">
+
       <svg viewBox="0 0 300 350"
         xmlns="http://www.w3.org/2000/svg">
 
         <!-- 꼬리 -->
         <path d="M205 245 Q280 215 260 280 Q245 310 215 280"
-          fill="#68727c" stroke="#414a55" stroke-width="6"/>
+          fill="#68727c"
+          stroke="#414a55"
+          stroke-width="6"/>
 
         <!-- 몸 -->
         <path d="M75 205 Q55 260 78 325 L220 325
           Q245 260 220 205 Q150 165 75 205"
-          fill="#78838d" stroke="#414a55" stroke-width="7"/>
+          fill="#78838d"
+          stroke="#414a55"
+          stroke-width="7"/>
 
         <!-- 배 -->
         <path d="M105 235 Q145 205 190 235
@@ -831,33 +899,53 @@ button {
 
         <!-- 귀 -->
         <path d="M75 85 L62 12 L125 58 Z"
-          fill="#77838e" stroke="#414a55" stroke-width="7"/>
-        <path d="M225 85 L238 12 L175 58 Z"
-          fill="#77838e" stroke="#414a55" stroke-width="7"/>
+          fill="#77838e"
+          stroke="#414a55"
+          stroke-width="7"/>
 
-        <path d="M82 61 L77 31 L108 58 Z" fill="#bd8d88"/>
-        <path d="M218 61 L223 31 L192 58 Z" fill="#bd8d88"/>
+        <path d="M225 85 L238 12 L175 58 Z"
+          fill="#77838e"
+          stroke="#414a55"
+          stroke-width="7"/>
+
+        <path d="M82 61 L77 31 L108 58 Z"
+          fill="#bd8d88"/>
+
+        <path d="M218 61 L223 31 L192 58 Z"
+          fill="#bd8d88"/>
 
         <!-- 얼굴 -->
         <ellipse cx="150" cy="125" rx="94" ry="91"
-          fill="#89939c" stroke="#414a55" stroke-width="7"/>
+          fill="#89939c"
+          stroke="#414a55"
+          stroke-width="7"/>
 
         <!-- 눈 주변 -->
         <path d="M75 112 Q110 75 137 115"
           fill="#69747f"/>
+
         <path d="M163 115 Q190 75 225 112"
           fill="#69747f"/>
 
         <!-- 눈 -->
-        <ellipse cx="115" cy="115" rx="9" ry="12" fill="#f8e9c9"/>
-        <ellipse cx="185" cy="115" rx="9" ry="12" fill="#f8e9c9"/>
-        <circle cx="117" cy="115" r="5" fill="#28252b"/>
-        <circle cx="183" cy="115" r="5" fill="#28252b"/>
+        <ellipse cx="115" cy="115" rx="9" ry="12"
+          fill="#f8e9c9"/>
+
+        <ellipse cx="185" cy="115" rx="9" ry="12"
+          fill="#f8e9c9"/>
+
+        <circle cx="117" cy="115" r="5"
+          fill="#28252b"/>
+
+        <circle cx="183" cy="115" r="5"
+          fill="#28252b"/>
 
         <!-- 주둥이 -->
         <path d="M100 145 Q150 105 200 145
           Q195 205 150 207 Q105 205 100 145"
-          fill="#e2d7c9" stroke="#414a55" stroke-width="5"/>
+          fill="#e2d7c9"
+          stroke="#414a55"
+          stroke-width="5"/>
 
         <ellipse cx="150" cy="157" rx="16" ry="11"
           fill="#343139"/>
@@ -865,19 +953,27 @@ button {
         <path d="M150 168 L150 181
           M150 181 Q133 196 120 181
           M150 181 Q167 196 180 181"
-          fill="none" stroke="#414a55" stroke-width="4"
+          fill="none"
+          stroke="#414a55"
+          stroke-width="4"
           stroke-linecap="round"/>
 
         <!-- 옷깃 -->
         <path d="M90 218 L150 250 L210 218
           L195 280 L105 280 Z"
-          fill="#514267" stroke="#393044" stroke-width="5"/>
+          fill="#514267"
+          stroke="#393044"
+          stroke-width="5"/>
 
       </svg>
+
     </div>
 
+
     <!-- 양 일러스트 -->
+
     <div class="animal" id="sheepImage">
+
       <svg viewBox="0 0 300 350"
         xmlns="http://www.w3.org/2000/svg">
 
@@ -885,16 +981,26 @@ button {
         <path d="M68 215 Q45 260 75 325
           L225 325 Q255 260 225 215
           Q150 170 68 215"
-          fill="#eee7d9" stroke="#b6a99a" stroke-width="6"/>
+          fill="#eee7d9"
+          stroke="#b6a99a"
+          stroke-width="6"/>
 
         <!-- 다리 -->
         <path d="M100 285 L100 335 L125 335 L130 285"
-          fill="#e9c9b2" stroke="#a98e7b" stroke-width="5"/>
+          fill="#e9c9b2"
+          stroke="#a98e7b"
+          stroke-width="5"/>
+
         <path d="M175 285 L175 335 L200 335 L200 285"
-          fill="#e9c9b2" stroke="#a98e7b" stroke-width="5"/>
+          fill="#e9c9b2"
+          stroke="#a98e7b"
+          stroke-width="5"/>
 
         <!-- 털 -->
-        <g fill="#fffaf0" stroke="#c9bdad" stroke-width="4">
+        <g fill="#fffaf0"
+          stroke="#c9bdad"
+          stroke-width="4">
+
           <circle cx="100" cy="90" r="42"/>
           <circle cx="150" cy="65" r="43"/>
           <circle cx="200" cy="90" r="42"/>
@@ -902,27 +1008,41 @@ button {
           <circle cx="222" cy="145" r="39"/>
           <circle cx="110" cy="185" r="40"/>
           <circle cx="190" cy="185" r="40"/>
+
         </g>
 
         <!-- 얼굴 -->
         <ellipse cx="150" cy="130" rx="66" ry="82"
-          fill="#f0d6c2" stroke="#b89d8b" stroke-width="5"/>
+          fill="#f0d6c2"
+          stroke="#b89d8b"
+          stroke-width="5"/>
 
         <!-- 귀 -->
         <ellipse cx="81" cy="125" rx="22" ry="12"
           transform="rotate(-25 81 125)"
-          fill="#edc5b3" stroke="#b89d8b" stroke-width="4"/>
+          fill="#edc5b3"
+          stroke="#b89d8b"
+          stroke-width="4"/>
+
         <ellipse cx="219" cy="125" rx="22" ry="12"
           transform="rotate(25 219 125)"
-          fill="#edc5b3" stroke="#b89d8b" stroke-width="4"/>
+          fill="#edc5b3"
+          stroke="#b89d8b"
+          stroke-width="4"/>
 
         <!-- 눈 -->
-        <ellipse cx="127" cy="125" rx="6" ry="9" fill="#39323a"/>
-        <ellipse cx="173" cy="125" rx="6" ry="9" fill="#39323a"/>
+        <ellipse cx="127" cy="125" rx="6" ry="9"
+          fill="#39323a"/>
+
+        <ellipse cx="173" cy="125" rx="6" ry="9"
+          fill="#39323a"/>
 
         <!-- 볼 -->
-        <ellipse cx="112" cy="151" rx="12" ry="7" fill="#e8a99e"/>
-        <ellipse cx="188" cy="151" rx="12" ry="7" fill="#e8a99e"/>
+        <ellipse cx="112" cy="151" rx="12" ry="7"
+          fill="#e8a99e"/>
+
+        <ellipse cx="188" cy="151" rx="12" ry="7"
+          fill="#e8a99e"/>
 
         <!-- 코와 입 -->
         <path d="M142 145 Q150 137 158 145
@@ -932,34 +1052,65 @@ button {
         <path d="M150 157 L150 169
           Q140 178 133 169
           M150 169 Q160 178 167 169"
-          fill="none" stroke="#805f5c" stroke-width="3"
+          fill="none"
+          stroke="#805f5c"
+          stroke-width="3"
           stroke-linecap="round"/>
 
         <!-- 옷 -->
         <path d="M90 220 Q150 245 210 220
           L220 320 L80 320 Z"
-          fill="#a7b68e" stroke="#738364" stroke-width="5"/>
+          fill="#a7b68e"
+          stroke="#738364"
+          stroke-width="5"/>
 
-        <!-- 옷 장식 -->
         <path d="M150 250 L150 310"
-          stroke="#e9e0c9" stroke-width="4"/>
+          stroke="#e9e0c9"
+          stroke-width="4"/>
 
       </svg>
+
     </div>
 
   </div>
 
+
   <!-- 대화창 -->
 
   <div class="dialogue-panel">
-    <p class="speaker" id="speaker">사건 안내</p>
+
+    <p class="speaker" id="speaker">
+      사건 안내
+    </p>
 
     <p class="dialogue-text" id="dialogueText">
       숲에 이상한 변화가 일어나고 있습니다.
     </p>
+
+
+    <!-- 주장 및 반론 요약 -->
+
+    <div class="argument-summary" id="argumentSummary">
+
+      <h3 id="argumentTitle"></h3>
+
+      <p id="argumentDescription"></p>
+
+      <div class="issue-label">
+        핵심 쟁점
+      </div>
+
+      <ul id="argumentIssues"></ul>
+
+    </div>
+
   </div>
 
+
+  <!-- 하단 버튼 -->
+
   <div class="dialogue-footer">
+
     <span class="progress-label" id="progressLabel">
       INTRO 1 / 5
     </span>
@@ -969,38 +1120,62 @@ button {
       onclick="nextDialogue()">
       다음 →
     </button>
+
   </div>
 
 </section>
 
 
 <!-- =========================
-     JavaScript
+     11. JavaScript
 ========================= -->
 
 <script>
 
-const mainScreen = document.getElementById("mainScreen");
-const introScreen = document.getElementById("introScreen");
+/* 화면 요소 */
 
-const scene = document.getElementById("scene");
+const mainScreen =
+  document.getElementById("mainScreen");
 
-const wolfImage = document.getElementById("wolfImage");
-const sheepImage = document.getElementById("sheepImage");
+const introScreen =
+  document.getElementById("introScreen");
 
-const speaker = document.getElementById("speaker");
-const dialogueText = document.getElementById("dialogueText");
-const progressLabel = document.getElementById("progressLabel");
-const nextButton = document.getElementById("nextButton");
+const scene =
+  document.getElementById("scene");
+
+const wolfImage =
+  document.getElementById("wolfImage");
+
+const sheepImage =
+  document.getElementById("sheepImage");
+
+const speaker =
+  document.getElementById("speaker");
+
+const dialogueText =
+  document.getElementById("dialogueText");
+
+const progressLabel =
+  document.getElementById("progressLabel");
+
+const nextButton =
+  document.getElementById("nextButton");
+
+const argumentSummary =
+  document.getElementById("argumentSummary");
 
 
-/* 사건 대사 */
+/* =========================
+   12. 사건 소개 대사
+========================= */
 
 const dialogues = [
 
   {
     type: "case",
+
     speaker: "사건 안내",
+
     text:
       "한때 울창했던 숲에 이상한 변화가 일어나고 있습니다. " +
       "푸른 초원은 점점 황폐해지고 어린 나무들은 자취를 감추었습니다."
@@ -1008,7 +1183,9 @@ const dialogues = [
 
   {
     type: "wolf",
+
     speaker: "늑대 · 원고",
+
     text:
       "양들이 지나간 자리에는 풀 한 포기 남지 않았습니다. " +
       "무분별한 방목으로 숲의 균형이 무너지고 있습니다!"
@@ -1016,7 +1193,9 @@ const dialogues = [
 
   {
     type: "sheep",
+
     speaker: "양 · 피고",
+
     text:
       "모든 책임을 우리에게 돌리지 마세요! " +
       "숲을 훼손한 것이 정말 우리뿐인가요?"
@@ -1024,7 +1203,9 @@ const dialogues = [
 
   {
     type: "case",
+
     speaker: "사건 안내",
+
     text:
       "숲의 변화에는 여러 원인이 있을 수 있습니다. " +
       "과도한 방목뿐 아니라 서식지 파괴와 인간의 개발도 살펴봐야 합니다."
@@ -1032,7 +1213,9 @@ const dialogues = [
 
   {
     type: "case",
+
     speaker: "재판 안내",
+
     text:
       "이제 양측의 주장을 자세히 확인할 차례입니다. " +
       "어느 한쪽의 말만 믿지 말고 증거를 바탕으로 판단해 주세요."
@@ -1043,7 +1226,69 @@ const dialogues = [
 let dialogueIndex = 0;
 
 
-/* 장면 변경 */
+/* =========================
+   13. 주장 및 반론 데이터
+========================= */
+
+let argumentMode = false;
+let argumentIndex = 0;
+
+const argumentsData = [
+
+  {
+    type: "wolf",
+
+    speaker: "늑대 · 원고의 주장",
+
+    text:
+      "양들의 과도한 방목으로 숲의 식생이 훼손되고 있습니다. " +
+      "어린 나무가 자라지 못하고 초원의 회복도 어려워졌습니다. " +
+      "이대로라면 숲에 의존하는 다른 동물들도 살아가기 어려워질 것입니다.",
+
+    title: "늑대 측 주장",
+
+    description:
+      "늑대는 양들의 방목 활동이 숲의 식물과 어린 나무에 부담을 주었으며, " +
+      "이러한 변화가 생태계 전체에 영향을 미쳤다고 주장합니다.",
+
+    issues: [
+      "과도한 방목이 식생에 미치는 영향",
+      "어린 나무와 초원의 회복 가능성",
+      "다른 동물들의 서식 환경 변화"
+    ]
+
+  },
+
+  {
+    type: "sheep",
+
+    speaker: "양 · 피고의 반론",
+
+    text:
+      "숲이 변한 책임을 우리에게만 돌리는 것은 부당합니다. " +
+      "사람들의 개발로 숲의 면적이 줄어들었고, " +
+      "기후와 환경도 달라졌습니다. 다른 원인도 함께 조사해야 합니다.",
+
+    title: "양 측 반론",
+
+    description:
+      "양은 숲의 훼손이 단일한 원인으로 발생한 것이 아니며, " +
+      "인간의 개발과 환경 변화 등 다양한 요인을 함께 고려해야 한다고 반박합니다.",
+
+    issues: [
+      "인간의 개발이 숲에 미친 영향",
+      "기후 및 환경 변화의 책임",
+      "숲 훼손의 원인을 한쪽에만 돌릴 수 있는가?"
+    ]
+
+  }
+
+];
+
+
+/* =========================
+   14. 장면 변경
+========================= */
 
 function changeScene(type) {
 
@@ -1053,7 +1298,10 @@ function changeScene(type) {
   // 애니메이션 재시작
   void wolfImage.offsetWidth;
 
-  scene.classList.toggle("case-mode", type === "case");
+  scene.classList.toggle(
+    "case-mode",
+    type === "case"
+  );
 
   if (type === "wolf") {
     wolfImage.classList.add("visible");
@@ -1066,7 +1314,9 @@ function changeScene(type) {
 }
 
 
-/* 대사 표시 */
+/* =========================
+   15. 사건 소개 표시
+========================= */
 
 function showDialogue() {
 
@@ -1077,9 +1327,11 @@ function showDialogue() {
   speaker.textContent = current.speaker;
 
   dialogueText.classList.remove("change");
+
   void dialogueText.offsetWidth;
 
   dialogueText.textContent = current.text;
+
   dialogueText.classList.add("change");
 
   progressLabel.textContent =
@@ -1087,29 +1339,45 @@ function showDialogue() {
 
   nextButton.textContent =
     dialogueIndex === dialogues.length - 1
-      ? "소개 완료 ✓"
+      ? "다음 단계 →"
       : "다음 →";
 
 }
 
 
-/* 게임 시작 */
+/* =========================
+   16. 게임 시작
+========================= */
 
 function startGame() {
 
   mainScreen.style.display = "none";
+
   introScreen.classList.add("active");
 
   dialogueIndex = 0;
+  argumentIndex = 0;
+  argumentMode = false;
+
+  argumentSummary.classList.remove("visible");
+
+  nextButton.onclick = nextDialogue;
 
   showDialogue();
 
 }
 
 
-/* 다음 대사 */
+/* =========================
+   17. 사건 소개 다음 단계
+========================= */
 
 function nextDialogue() {
+
+  if (argumentMode) {
+    nextArgument();
+    return;
+  }
 
   if (dialogueIndex < dialogues.length - 1) {
 
@@ -1119,15 +1387,140 @@ function nextDialogue() {
 
   } else {
 
-    speaker.textContent = "사건 소개 완료";
+    startArguments();
+
+  }
+
+}
+
+
+/* =========================
+   18. 주장 및 반론 화면
+========================= */
+
+function showArgument() {
+
+  const current = argumentsData[argumentIndex];
+
+  changeScene(current.type);
+
+  speaker.textContent = current.speaker;
+
+  dialogueText.classList.remove("change");
+
+  void dialogueText.offsetWidth;
+
+  dialogueText.textContent = current.text;
+
+  dialogueText.classList.add("change");
+
+
+  // 주장 제목
+
+  document.getElementById("argumentTitle")
+    .textContent = current.title;
+
+
+  // 주장 설명
+
+  document.getElementById("argumentDescription")
+    .textContent = current.description;
+
+
+  // 핵심 쟁점
+
+  const issueList =
+    document.getElementById("argumentIssues");
+
+  issueList.innerHTML = "";
+
+  current.issues.forEach(issue => {
+
+    const li = document.createElement("li");
+
+    li.textContent = issue;
+
+    issueList.appendChild(li);
+
+  });
+
+
+  // 요약 카드 애니메이션
+
+  argumentSummary.classList.remove("visible");
+
+  void argumentSummary.offsetWidth;
+
+  argumentSummary.classList.add("visible");
+
+
+  // 진행 상태
+
+  progressLabel.textContent =
+    argumentIndex === 0
+      ? "PLAINTIFF · WOLF"
+      : "DEFENDANT · SHEEP";
+
+
+  // 다음 버튼
+
+  nextButton.textContent =
+    argumentIndex === 0
+      ? "양의 반론 듣기 →"
+      : "확인 완료 ✓";
+
+}
+
+
+/* =========================
+   19. 사건 소개에서 주장으로
+========================= */
+
+function startArguments() {
+
+  argumentMode = true;
+
+  argumentIndex = 0;
+
+  showArgument();
+
+}
+
+
+/* =========================
+   20. 다음 주장
+========================= */
+
+function nextArgument() {
+
+  if (argumentIndex === 0) {
+
+    argumentIndex = 1;
+
+    showArgument();
+
+  } else {
+
+    speaker.textContent = "주장 및 반론 확인 완료";
+
+    dialogueText.classList.remove("change");
+
+    void dialogueText.offsetWidth;
 
     dialogueText.textContent =
-      "사건의 배경을 확인했습니다. " +
-      "이제 양측의 주장과 증거를 살펴볼 준비가 되었습니다.";
+      "늑대와 양의 입장을 모두 확인했습니다. " +
+      "이제 양측의 주장을 뒷받침할 증거를 살펴볼 차례입니다.";
 
-    progressLabel.textContent = "INTRO COMPLETE";
+    dialogueText.classList.add("change");
 
-    nextButton.textContent = "메인 화면으로";
+    argumentSummary.classList.remove("visible");
+
+    progressLabel.textContent =
+      "ARGUMENTS COMPLETE";
+
+    nextButton.textContent =
+      "메인 화면으로";
+
     nextButton.onclick = goBack;
 
   }
@@ -1135,7 +1528,9 @@ function nextDialogue() {
 }
 
 
-/* 메인 화면 복귀 */
+/* =========================
+   21. 메인 화면 복귀
+========================= */
 
 function goBack() {
 
@@ -1143,12 +1538,18 @@ function goBack() {
 
   mainScreen.style.display = "flex";
 
+  argumentMode = false;
+
+  argumentSummary.classList.remove("visible");
+
   nextButton.onclick = nextDialogue;
 
 }
 
 
-/* 기타 메뉴 */
+/* =========================
+   22. 기타 메뉴
+========================= */
 
 function showHowToPlay() {
 
@@ -1165,7 +1566,9 @@ function showHowToPlay() {
 
 function showSettings() {
 
-  alert("설정 기능은 추후 추가할 예정입니다.");
+  alert(
+    "설정 기능은 추후 추가할 예정입니다."
+  );
 
 }
 
@@ -1173,4 +1576,3 @@ function showSettings() {
 
 </body>
 </html>
-

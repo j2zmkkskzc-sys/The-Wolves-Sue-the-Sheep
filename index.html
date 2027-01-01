@@ -168,6 +168,28 @@ body{background:var(--wood);color:var(--ink)}
 @media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr);padding:9px;gap:9px}.sidebar{padding:9px 11px}.progress-current{gap:8px}.progress-current strong{font-size:13px}.progress-current .small{font-size:9px}.stages{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.stage{min-width:0;padding:7px 6px}.court{height:270px}}
 @media(prefers-reduced-motion:reduce){.court:before,.court:after,.court .courtanimal svg,.court .courtanimal svg ellipse:nth-of-type(-n+2),.court .courtanimal.speaking:after,.court .courtanimal.speaking:before{animation:none!important}.court .courtanimal,.court .courtanimal:before{transition:none!important}.court .courtanimal.speaking{transform:scale(1.035);filter:drop-shadow(0 0 5px rgba(255,222,157,.4))}}
 
+
+/* AI analysis, verdict and ending */
+.aiPanel,.verdictPanel,.endingPanel{display:none;margin-top:18px;padding:22px;background:#f8f1e5;border:1px solid #c9b58f;border-radius:7px;color:#39291d}
+.aiPanel.active,.verdictPanel.active,.endingPanel.active{display:block}
+.aiPanel h3,.verdictPanel h3,.endingPanel h3{font-family:'Gowun Batang',serif;color:#4a3020;margin:7px 0 12px}
+.aiLead{padding:15px 17px;background:#eee2cd;border-left:4px solid #9a7440;margin:14px 0;line-height:1.75}
+.aiSection{padding:13px 0;border-bottom:1px solid #dfd1b9;line-height:1.75}.aiSection:last-child{border-bottom:0}
+.aiSection h4{margin:0 0 7px;color:#704c2b}.aiSection p{margin:5px 0}
+.aiActions,.verdictChoices{display:grid;gap:9px;margin:14px 0}
+.aiActions button,.verdictChoice{background:#fffaf1;border:1px solid #bca985;color:#4b3524;padding:12px;text-align:left;border-radius:5px;line-height:1.5}
+.aiActions button:active,.verdictChoice.selected{background:#e9dcc4;border-color:#8e6838}
+.aiDetails{margin-top:12px;padding:12px;background:#fffaf3;border:1px solid #dfd1b9;border-radius:5px}
+.aiDetails summary{cursor:pointer;font-weight:700;color:#68472a;padding:5px}
+.aiDetails pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 monospace;color:#51402f}
+.reasonBox{width:100%;min-height:92px;padding:12px;border:1px solid #bca985;border-radius:5px;background:#fffdf8;color:#39291d;font:inherit;line-height:1.6}
+.verdictChoice strong{display:block;margin-bottom:4px}
+.verdictResult{display:none;padding:15px;background:#eee2cd;border:1px solid #c9b58f;margin-top:15px;line-height:1.7}
+.verdictResult.show{display:block}
+.endingSeal{font:700 13px Georgia,serif;letter-spacing:.16em;color:#98713d}
+.endingPanel .actions{margin-top:18px}
+@media(max-width:760px){.aiPanel,.verdictPanel,.endingPanel{padding:15px}.aiActions{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -244,7 +266,36 @@ body{background:var(--wood);color:var(--ink)}
 <div class="actions"><button type="button" class="secondary" id="strategyBack">진행표로 돌아가기</button></div>
 <div class="note">이 평가는 배심원의 검토 기록입니다. 제시된 자료만으로 과학적 인과관계나 책임이 확정되는 것은 아닙니다.</div>
 </section>
-<div class="foot"><span>JURY DUTY · THINK BEFORE YOU DECIDE</span><span>PROTOTYPE BUILD 06</span></div>
+<section class="aiPanel" id="aiPanel" aria-live="polite">
+<div class="kicker">06 · AI COURT ANALYST</div><h3>AI 분석관의 검토 의견</h3>
+<p class="gameIntro">제출된 증거와 양측의 답변, 배심원의 전략평가를 함께 살펴봅니다. 아래 분석은 판결을 대신하지 않으며, 확인된 내용과 아직 확인되지 않은 내용을 구분합니다.</p>
+<div class="info"><strong>분석 범위 안내</strong><br>현재 제공된 사건 기록에는 실제 현장 측정값이 아닌 설명용 예시 자료가 포함되어 있습니다. 따라서 이 분석은 사건 기록의 논리와 한계를 검토하는 의견이며, 실제 초원의 상태나 과학적 원인을 확정하지 않습니다.</div>
+<div id="aiOutput"><div class="aiLead">분석을 시작하면 핵심 요약과 양측 주장에 대한 검토 의견이 표시됩니다.</div></div>
+<div class="actions"><button type="button" class="primary" id="runAnalysis">사건 기록 분석하기</button><button type="button" class="secondary" id="aiBack">진행표로 돌아가기</button></div>
+<div class="note">현재 파일은 AI 연동 전 시연 모드입니다. 아래에 포함된 분석 프롬프트는 실제 AI 서버를 연결할 때 사용할 수 있습니다. 이 화면의 시연 결과는 외부 AI가 생성한 답변이 아닙니다.</div>
+<details class="aiDetails"><summary>AI 분석 프롬프트 설계 보기</summary><pre id="promptText"></pre><button type="button" class="secondary" id="copyPrompt">프롬프트 복사</button></details>
+<div class="actions"><button type="button" class="primary" id="toVerdict" disabled>분석 확인 완료 · 최종 판결로</button></div>
+</section>
+<section class="verdictPanel" id="verdictPanel">
+<div class="kicker">07 · FINAL VERDICT</div><h3>배심원의 최종 판결</h3>
+<p class="gameIntro">AI 분석관의 의견을 참고하되, 최종 판단은 배심원이 내립니다. 어느 한쪽의 주장이 완전히 입증되었다고 보기 어려운 경우에는 공동 요인 또는 판단 유보를 선택할 수 있습니다.</p>
+<div class="info"><strong>판결 기준</strong><br>① 사건 기록으로 확인되는 내용인지 ② 주장과 증거 사이에 연결이 있는지 ③ 다른 원인을 충분히 살펴보았는지 ④ 남아 있는 불확실성을 인정했는지 검토하십시오.</div>
+<div class="verdictChoices" id="verdictChoices">
+<button type="button" class="verdictChoice" data-verdict="wolf"><strong>① 늑대 측 주장이 더 설득력 있음</strong>양들의 섭식 활동이 초원 변화에 중요한 영향을 주었다는 주장이 상대적으로 더 설득력 있다고 판단합니다.</button>
+<button type="button" class="verdictChoice" data-verdict="sheep"><strong>② 양 측 반론이 더 설득력 있음</strong>양들의 책임을 특정하기에는 근거가 부족하며, 다른 원인을 함께 살펴야 한다는 반론이 더 설득력 있다고 판단합니다.</button>
+<button type="button" class="verdictChoice" data-verdict="mixed"><strong>③ 여러 요인이 함께 작용했을 가능성</strong>양들의 섭식과 환경 요인 등 복수의 원인이 함께 영향을 주었을 가능성을 인정합니다.</button>
+<button type="button" class="verdictChoice" data-verdict="insufficient"><strong>④ 현재 자료만으로 판단하기 어려움</strong>현재 기록만으로는 원인과 책임의 정도를 충분히 가리기 어렵다고 판단합니다.</button>
+</div>
+<label for="verdictReason"><strong>판결 이유를 작성해 주십시오.</strong></label>
+<p class="note">선택한 판결을 뒷받침하는 증거와 아직 확실하지 않은 부분을 함께 적어 보십시오.</p>
+<textarea class="reasonBox" id="verdictReason" placeholder="예: 증거 A는 식생 감소를 보여 주지만 원인을 특정하지는 못합니다. 증거 B와 반대신문 기록을 함께 고려할 때…"></textarea>
+<div class="actions"><button type="button" class="primary" id="submitVerdict" disabled>판결 확정</button><button type="button" class="secondary" id="verdictBack">AI 분석으로 돌아가기</button></div>
+<div class="verdictResult" id="verdictResult" aria-live="polite"></div>
+</section>
+<section class="endingPanel" id="endingPanel" aria-live="polite">
+<div class="kicker">08 · EPILOGUE</div><div class="endingSeal">THE COURT RECORD · CLOSED</div><h3 id="endingTitle">사건 이후</h3><div class="aiLead" id="endingLead"></div><div class="aiSection"><h4>판결 이후의 과제</h4><p id="endingTask"></p></div><div class="aiSection"><h4>배심원 기록</h4><p id="endingReflection"></p></div><div class="info">이 결말은 사건 속 가상 상황을 바탕으로 구성되었습니다. 실제 생태계 문제를 해결하려면 장기간의 현장 조사와 지역 환경에 맞는 관리가 필요합니다.</div><div class="actions"><button type="button" class="primary" id="restartCase">사건 처음부터 다시 보기</button></div>
+</section>
+<div class="foot"><span>JURY DUTY · THINK BEFORE YOU DECIDE</span><span>PROTOTYPE BUILD 09</span></div>
 </main></div></section>
 <script>
 (function(){
@@ -257,9 +308,9 @@ const data=[
 ['03 · EVIDENCE REVIEW','증거 검토','네 장의 증거 카드를 살펴보고 사건과 관련성이 높다고 생각하는 자료를 최대 세 장까지 선택해 법정에 제출합니다.','증거 카드: A. 초원 식생 변화 / B. 초식동물 개체 수 / C. 먹이 관계 / D. 기후와 인간 활동','제출된 자료는 사건의 쟁점을 살펴보기 위한 예시 자료이며, 실제 현장에서 측정한 값은 아닙니다.'],
 ['04 · CROSS-EXAMINATION','반대신문','양측 증인에게 각각 두 가지 질문을 선택해 주장의 근거와 논리적 한계를 확인합니다.','질문 선택 → 증언 확인 → 배심원 기록','양측에 동일한 질문 기회를 제공하고 답변의 한계를 함께 검토합니다.'],
 ['05 · STRATEGY ASSESSMENT','전략평가','증거와 반대신문을 종합해 양측 주장의 강점, 약점, 추가 확인 사항을 평가합니다.','설득력 있는 논점 · 논리적 약점 · 다음 조사 전략','전략평가를 제출하면 이후 AI 분석 단계가 열립니다.'],
-['06 · AI COURT ANALYST','AI 분석','AI 분석관이 양측의 주장과 배심원이 선택한 증거를 검토합니다. 주장의 논리, 증거의 관련성, 확인되지 않은 부분을 구분해 판단에 참고할 정보를 제공합니다.','AI는 판결을 대신하지 않습니다. 분석 결과와 한계를 제시하고 최종 판단은 배심원인 배심원이 내립니다.','실제 AI 연동은 서버 측 API 연결을 포함하는 별도 개발 단계에서 구현합니다.'],
-['07 · FINAL VERDICT','최종 판결','배심원은 지금까지 확인한 자료와 양측의 주장을 바탕으로 판결을 내립니다. 판결에는 선택 이유와 핵심 근거가 함께 기록됩니다.','예정 판결: 늑대 측 승소 · 양 측 승소 · 공동 책임 · 판단 유보','최종 판결의 선택과 근거 작성은 다음 개발 단계에서 구현합니다.'],
-['08 · EPILOGUE','사건 이후','판결 이후 초원과 동물들에게 어떤 변화가 나타나는지 확인합니다. 법정에서 내린 결정이 생태계의 모든 문제를 해결하는 것은 아닐 수도 있습니다.','배심원의 판단 과정을 돌아보고 생태계 문제를 여러 관점에서 생각해 봅니다.','판결에 따른 엔딩 분기는 후속 개발에서 구현합니다.']
+['06 · AI COURT ANALYST','AI 분석','AI 분석관이 양측의 주장과 배심원이 선택한 증거를 검토합니다. 주장의 논리, 증거의 관련성, 확인되지 않은 부분을 구분해 판단에 참고할 정보를 제공합니다.','AI는 판결을 대신하지 않습니다. 분석 결과와 한계를 제시하고 최종 판단은 배심원인 배심원이 내립니다.','현재는 분석 구조를 확인하는 시연 모드입니다. 실제 AI 답변은 보안이 확보된 서버 연결 후 제공할 수 있습니다.'],
+['07 · FINAL VERDICT','최종 판결','배심원은 지금까지 확인한 자료와 양측의 주장을 바탕으로 판결을 내립니다. 판결에는 선택 이유와 핵심 근거가 함께 기록됩니다.','예정 판결: 늑대 측 승소 · 양 측 승소 · 공동 책임 · 판단 유보','네 가지 판결 가운데 하나를 선택하고, 사건 기록에 근거해 판결 이유를 작성합니다.'],
+['08 · EPILOGUE','사건 이후','판결 이후 초원과 동물들에게 어떤 변화가 나타나는지 확인합니다. 법정에서 내린 결정이 생태계의 모든 문제를 해결하는 것은 아닐 수도 있습니다.','배심원의 판단 과정을 돌아보고 생태계 문제를 여러 관점에서 생각해 봅니다.','배심원이 선택한 판결에 따라 서로 다른 사건 이후의 이야기가 열립니다.']
 ];
 const speeches=[
 {side:'wolf',name:'PLAINTIFF · WOLF',tag:'원고 측 발언',lines:['배심원 여러분. 한때 푸른 풀로 가득했던 우리 초원이 지금은 곳곳에서 황폐해지고 있습니다. 우리는 이 변화의 원인을 밝혀야 합니다.','양들의 무리가 커지면서 같은 초원에서 더 많은 풀이 소비되었습니다. 어린 식물이 자라기도 전에 반복해서 먹히면 초원이 회복할 기회를 잃을 수 있습니다.','우리는 양들의 섭식 활동이 식생 감소에 중요한 영향을 주었다고 봅니다. 초원의 변화와 양들의 활동 사이에 어떤 관계가 있는지 조사해야 합니다.','따라서 양들이 초원 훼손에 책임이 있는지 이 법정에서 판단해 주시기 바랍니다. 우리의 주장은 증거를 통해 검증되어야 합니다.']},
@@ -286,11 +337,11 @@ const examQuestions={
 let unlocked=0,active=-1,round=0,lineIndex=0,selected=null,playMode='dialogue',beginTarget='overview';
 let chosenEvidence=new Set(),submittedEvidence=new Set(),currentEvidence=null;
 let activeWitness='wolf',examAsked={wolf:new Set(),sheep:new Set()},examLog=[],strategyAnswers={strength:null,weakness:null,next:null},strategySubmitted=false;
-function hidePanels(){['hub','detail','play','evidence','crossExam','strategy'].forEach(id=>{const el=$(id);if(!el)return;if(id==='hub')el.style.display='none';else el.classList.remove('active')});$('wolf').classList.remove('speaking');$('sheep').classList.remove('speaking')}
+function hidePanels(){['hub','detail','play','evidence','crossExam','strategy','aiPanel','verdictPanel','endingPanel'].forEach(id=>{const el=$(id);if(!el)return;if(id==='hub')el.style.display='none';else el.classList.remove('active')});$('wolf').classList.remove('speaking');$('sheep').classList.remove('speaking')}
 function screen(id){$('title').classList.toggle('active',id==='title');$('game').classList.toggle('active',id==='game')}
 function nav(){document.querySelectorAll('.stage').forEach((b,i)=>{b.classList.toggle('active',i===active);b.classList.toggle('locked',i>unlocked);b.classList.toggle('done',i<unlocked)});$('fill').style.width=(unlocked/(stages-1)*100)+'%';const label=active>=0?data[active][1]:data[0][1];$('currentStageLabel').textContent=String(Math.max(0,active)+1).padStart(2,'0')+' · '+label}
-function hub(){hidePanels();active=-1;$('hub').style.display='grid';$('pageTitle').textContent='법정에 오신 것을 환영합니다';$('hub').querySelector('h3').textContent='배심원 여러분, 착석해 주십시오.';$('hub').querySelector('p').textContent='이 법정은 초원 생태계의 변화에 대한 책임을 가리는 곳입니다. 양측의 주장을 듣고 증거를 검토한 뒤 논리적으로 판단해 주십시오. 중요한 것은 어느 편을 좋아하는지가 아니라 무엇이 입증되었는지입니다.';$('hub').querySelector('.nextcard strong').textContent=unlocked>=5?'06 · AI 분석':unlocked>=4?'05 · 전략평가':unlocked>=3?'04 · 반대신문':unlocked>=2?'03 · 증거 검토':'01 · 사건 개요';$('hub').querySelector('.nextcard p').textContent=unlocked>=5?'전략평가 기록을 바탕으로 양측 주장의 논리와 증거를 검토합니다.':unlocked>=4?'반대신문 기록을 바탕으로 양측의 강점과 약점을 평가합니다.':unlocked>=3?'양측 증인에게 질문해 주장과 증거의 한계를 확인합니다.':unlocked>=2?'사건과 관련된 증거를 선택해 법정에 제출합니다.':'사건의 배경과 소송의 핵심 쟁점을 확인합니다.';$('begin').textContent=unlocked>=5?'AI 분석 단계 열기':unlocked>=4?'전략평가 단계 열기':unlocked>=3?'반대신문 단계 열기':unlocked>=2?'증거 검토 단계 시작':'재판 시작하기';beginTarget=unlocked>=5?'ai':unlocked>=4?'strategy':unlocked>=3?'exam':unlocked>=2?'evidence':'overview';nav()}
-function showStage(i){if(i>unlocked)return;hidePanels();active=i;if(i===3){beginCrossExam();return}if(i===4){beginStrategy();return}$('detail').classList.add('active');const s=data[i];$('pageTitle').textContent=s[1];$('dk').textContent=s[0];$('dt').textContent=s[1];$('dd').textContent=s[2];$('di').textContent=s[3];$('dn').textContent=s[4];$('continue').style.display='inline-block';$('continue').textContent=i===0?'사건 개요 확인':i===1?'최초 주장 시작':i===2?'증거 카드 검토하기':'단계 안내 확인';if(i>=5){$('continue').textContent='안내 확인';$('dn').textContent='이후 절차는 아직 준비 중입니다. 현재는 반대신문과 전략평가까지 진행할 수 있습니다.'}nav()}
+function hub(){hidePanels();active=-1;$('hub').style.display='grid';$('pageTitle').textContent='법정에 오신 것을 환영합니다';$('hub').querySelector('h3').textContent='배심원 여러분, 착석해 주십시오.';$('hub').querySelector('p').textContent='이 법정은 초원 생태계의 변화에 대한 책임을 가리는 곳입니다. 양측의 주장을 듣고 증거를 검토한 뒤 논리적으로 판단해 주십시오. 중요한 것은 어느 편을 좋아하는지가 아니라 무엇이 입증되었는지입니다.';$('hub').querySelector('.nextcard strong').textContent=unlocked>=6?'07 · 최종 판결':unlocked>=5?'06 · AI 분석':unlocked>=4?'05 · 전략평가':unlocked>=3?'04 · 반대신문':unlocked>=2?'03 · 증거 검토':'01 · 사건 개요';$('hub').querySelector('.nextcard p').textContent=unlocked>=6?'AI 분석과 사건 기록을 바탕으로 최종 판결을 내립니다.':unlocked>=5?'전략평가 기록을 바탕으로 양측 주장의 논리와 증거를 검토합니다.':unlocked>=4?'반대신문 기록을 바탕으로 양측의 강점과 약점을 평가합니다.':unlocked>=3?'양측 증인에게 질문해 주장과 증거의 한계를 확인합니다.':unlocked>=2?'사건과 관련된 증거를 선택해 법정에 제출합니다.':'사건의 배경과 소송의 핵심 쟁점을 확인합니다.';$('begin').textContent=unlocked>=6?'최종 판결 단계 열기':unlocked>=5?'AI 분석 단계 열기':unlocked>=4?'전략평가 단계 열기':unlocked>=3?'반대신문 단계 열기':unlocked>=2?'증거 검토 단계 시작':'재판 시작하기';beginTarget=unlocked>=6?'verdict':unlocked>=5?'ai':unlocked>=4?'strategy':unlocked>=3?'exam':unlocked>=2?'evidence':'overview';nav()}
+function showStage(i){if(i>unlocked)return;hidePanels();active=i;if(i===3){beginCrossExam();return}if(i===4){beginStrategy();return}if(i===5){beginAI();return}if(i===6){beginVerdict();return}if(i===7){beginEnding();return}$('detail').classList.add('active');const s=data[i];$('pageTitle').textContent=s[1];$('dk').textContent=s[0];$('dt').textContent=s[1];$('dd').textContent=s[2];$('di').textContent=s[3];$('dn').textContent=s[4];$('continue').style.display='inline-block';$('continue').textContent=i===0?'사건 개요 확인':i===1?'최초 주장 시작':i===2?'증거 카드 검토하기':'단계 안내 확인';nav()}
 function rules(){hidePanels();active=-1;$('detail').classList.add('active');$('pageTitle').textContent='법정 안내';$('dk').textContent='COURTROOM GUIDE';$('dt').textContent='배심원 안내';$('dd').textContent='각 단계를 순서대로 진행하며 양측의 주장을 듣고 증거를 검토합니다. 반대신문에서는 양측 증인에게 같은 수의 질문을 할 수 있고, 전략평가에서는 논점의 강점과 약점을 구분합니다.';$('di').textContent='주장과 사실은 다를 수 있습니다. 상관관계가 곧 원인이라는 뜻은 아닙니다. 양측 모두 같은 기준으로 검토하고, 증거가 부족하면 판단을 유보할 수 있습니다.';$('dn').textContent='현재 진행할 수 있는 절차는 사건 개요, 최초 주장, 증거 제출, 반대신문, 전략평가입니다.';$('continue').style.display='none';nav()}
 function beginOpening(){hidePanels();playMode='dialogue';active=1;$('play').classList.add('active');round=0;lineIndex=0;selected=null;$('claimArea').hidden=true;$('feedback').classList.remove('show');$('confirm').disabled=true;$('nextLine').style.display='inline-block';$('playTitle').textContent='양측의 최초 주장';renderLine();nav()}
 function renderLine(){const sp=speeches[round];$('roundTag').textContent=sp.tag;$('speaker').textContent=sp.name;$('line').textContent='“'+sp.lines[lineIndex]+'”';$('step').textContent=(round===0?'늑대 측':'양 측')+' · 발언 '+(lineIndex+1)+' / 4';$('nextLine').textContent=lineIndex<3?'다음 발언':round===0?'양 측 반론 듣기':'주장 선택하기';$('wolf').classList.toggle('speaking',sp.side==='wolf');$('sheep').classList.toggle('speaking',sp.side==='sheep')}
@@ -313,10 +364,59 @@ function chooseStrategy(group,value){strategyAnswers[group]=value;strategySubmit
 function submitStrategy(){if(!strategyAnswers.strength||!strategyAnswers.weakness||!strategyAnswers.next)return;const strengthText={wolf:'늑대 측은 섭식 압력이라는 생태학적 가능성을 제시했습니다.',sheep:'양 측은 복합 원인과 대체 요인을 검토해야 한다는 점을 강조했습니다.',both:'양측은 서로 다른 중요한 쟁점을 제시했지만, 어느 한쪽의 주장만으로 결론을 내리기 어렵습니다.'};const weakText={wolf:'늑대 측에는 양의 활동과 식생 감소를 직접 연결하는 자료가 더 필요합니다.',sheep:'양 측에는 기후나 인간 활동이 실제 사건에 영향을 주었다는 구체적인 자료가 더 필요합니다.',both:'양측 모두 가능성은 제시했지만 현장 자료와 비교 근거가 부족합니다.'};const nextText={causality:'추가 섭식량·식생 변화의 시점 자료를 확보해 원인과 결과의 연결을 확인해야 합니다.',alternatives:'강수량·기온·토양·토지 이용 자료를 같은 기간에 비교해야 합니다.',balance:'여러 요인의 공동 작용 가능성을 열어 두고 각 요인의 기여도를 따로 확인해야 합니다.'};let caveat='';if(submittedEvidence.size<2)caveat=' 제출된 증거 수가 적어 평가의 신뢰도는 제한적입니다.';if(examAsked.wolf.size!==2||examAsked.sheep.size!==2)caveat+=' 양측 반대신문 기록이 모두 갖춰지지 않았습니다.';const out=[strengthText[strategyAnswers.strength],weakText[strategyAnswers.weakness],nextText[strategyAnswers.next]].join(' ')+caveat+' 이 평가는 배심원의 전략 메모이며, 실제 책임이나 과학적 인과관계를 확정하지 않습니다.';$('strategyResultText').textContent=out;$('strategyResult').classList.add('show');strategySubmitted=true;$('submitStrategy').textContent='평가 수정하기'}
 function resetStrategy(){strategyAnswers={strength:null,weakness:null,next:null};strategySubmitted=false;$('strategyResult').classList.remove('show');$('submitStrategy').textContent='전략평가 제출';renderStrategy()}
 function completeStrategy(){if(!strategySubmitted)return;unlocked=Math.max(unlocked,5);$('pageTitle').textContent='전략평가 완료';nav();hub()}
+
+const ANALYSIS_PROMPT = `당신은 생태계 사건을 검토하는 중립적인 AI 분석관입니다. 법정의 정중하고 격식 있는 문체를 유지하되, 다양한 연령대가 이해할 수 있도록 문장을 명료하게 작성하십시오. 어린이에게 말하듯 지나치게 단순화하거나 법정의 격식을 없애지 마십시오.
+
+[가장 중요한 원칙]
+1. 오직 제공된 사건 기록만 근거로 삼으십시오. 외부 지식이나 존재하지 않는 자료를 사건의 증거인 것처럼 추가하지 마십시오.
+2. 증거로 확인된 내용, 당사자의 주장, 분석관의 해석을 분명히 구분하십시오.
+3. 초식동물의 섭식이 식생에 영향을 줄 수 있다는 일반적 가능성과, 이 사건에서 양들의 활동이 실제 원인이었다는 입증을 혼동하지 마십시오.
+4. 기후·토양·인간 활동 등 대체 원인도 실제 사건에서 확인된 사실인지, 단지 가능성으로 언급된 것인지 구분하십시오.
+5. 양측을 같은 기준으로 검토하십시오. 어느 한쪽을 편들거나 배심원의 잠정 판단에 맞추어 결론을 왜곡하지 마십시오.
+6. 자료가 부족하면 명확히 '현재 자료만으로는 판단하기 어렵습니다'라고 하십시오. 확률이나 점수를 임의로 만들지 마십시오.
+7. 설명은 정중한 격식체로 작성하십시오. 전문 용어가 불가피하면 바로 뒤에 짧은 풀이를 덧붙이십시오.
+8. 최종 판결을 대신 내리지 마십시오. 배심원이 판단할 수 있도록 근거와 한계를 제시하십시오.
+9. 사건의 증거 카드에는 실제 현장 측정값이 아닌 설명용 예시가 포함되어 있음을 반드시 고려하십시오. 이를 현실의 실측 자료로 표현하지 마십시오.
+
+[출력 형식: JSON]
+{
+ "headline":"핵심 결론을 한 문장으로, 단정은 피할 것",
+ "simple_summary":"일상적인 문장으로 쓴 2~3문장 요약. 격식체 유지",
+ "wolf_assessment":"늑대 측 주장의 근거와 한계",
+ "sheep_assessment":"양 측 반론의 근거와 한계",
+ "evidence_assessment":"제출 증거가 실제로 보여 주는 내용과 보여 주지 못하는 내용",
+ "cross_examination":"반대신문에서 확인된 내용과 남은 의문",
+ "missing_information":"판단을 위해 추가로 필요한 자료",
+ "terms":"설명이 필요한 표현이 있다면 표현과 풀이를 배열로 제공",
+ "confidence_note":"분석의 한계와 불확실성",
+ "questions_for_juror":["배심원이 스스로 검토할 질문 1","질문 2"]
+}
+JSON 이외의 서문이나 마크다운을 출력하지 마십시오.`;
+$('promptText').textContent=ANALYSIS_PROMPT;
+let analysisComplete=false, verdictChoice=null, verdictText='';
+function buildCaseRecord(){return {case:'초원 식생 변화 사건',openingPosition:selected||'미선택',submittedEvidence:[...submittedEvidence].map(k=>({name:evidenceData[k].title,description:evidenceData[k].text,limit:evidenceData[k].value})),crossExamination:examLog,strategy:strategyAnswers,strategySubmitted,notice:'증거 카드는 실제 현장 측정값이 아닌 사건 설명용 예시 자료를 포함합니다.'}}
+function beginAI(){hidePanels();active=5;$('aiPanel').classList.add('active');$('pageTitle').textContent='AI 분석';$('toVerdict').disabled=!analysisComplete;nav()}
+function runDemoAnalysis(){const keys=[...submittedEvidence],names=keys.map(k=>evidenceData[k].title);const hasA=submittedEvidence.has('grass'),hasB=submittedEvidence.has('herd'),hasD=submittedEvidence.has('climate');const wolfCount=examLog.filter(x=>x.witness==='늑대 증인').length,sheepCount=examLog.filter(x=>x.witness==='양 증인').length;
+const headline=hasA||hasB?'현재 기록은 초원 변화와 초식동물의 영향 가능성을 살펴볼 단서를 제공하지만, 양들의 책임을 단독으로 확정하기에는 한계가 있습니다.':'현재 제출된 자료만으로는 초원 변화의 원인을 구체적으로 가리기 어렵습니다.';
+const summary='제출된 자료는 초원 식생 변화와 초식동물의 섭식 가능성, 또는 환경 요인을 검토하는 데 참고가 됩니다. 그러나 이 자료만으로 양들의 활동이 실제 초원 훼손의 직접적이거나 가장 큰 원인이었다고 확정할 수는 없습니다.';
+const wolf='늑대 측은 초식동물의 섭식이 식물에 영향을 줄 수 있다는 점을 제기했습니다. 이는 검토할 가치가 있는 주장입니다. 다만 양들의 실제 섭식량과 식생 변화의 시점·정도를 직접 비교한 자료가 없어, 이 사건에서 양들의 책임이 어느 정도인지 확인되지 않았습니다.';
+const sheep='양 측은 기후와 인간 활동 등 다른 원인도 살펴야 한다고 지적했습니다. 원인을 하나로 단정하지 말아야 한다는 점은 타당합니다. 다만 현재 기록에는 대체 원인이 이 사건 지역에서 실제로 얼마나 작용했는지 보여 주는 구체적인 자료도 부족합니다.';
+const ev=names.length?'제출된 자료: '+names.join(', ')+'. ':'제출된 증거가 없습니다. ';const evText=ev+'식생 변화 자료는 변화의 존재를, 개체 수 자료는 섭식 압력의 가능성을, 먹이 관계 자료는 생태계의 연결을, 기후·인간 활동 자료는 대체 원인 후보를 설명할 수 있습니다. 어느 자료도 단독으로 이 사건의 원인을 확정하지는 않습니다.';
+const missing='① 기간별 식생 변화와 양들의 실제 섭식량 ② 양 이외 초식동물의 수와 섭식량 ③ 강수량·기온·토양 상태 ④ 토지 이용과 인간 활동의 변화 ⑤ 같은 조건에서 요인별 영향을 비교한 현장 조사 자료가 필요합니다.';
+$('aiOutput').innerHTML='';const sections=[['핵심 요약',headline+' '+summary],['늑대 측 주장 검토',wolf],['양 측 반론 검토',sheep],['증거의 의미와 한계',evText],['반대신문에서 확인된 점','늑대 측 질문 '+wolfCount+'건, 양 측 질문 '+sheepCount+'건이 기록되어 있습니다. 답변을 통해 양들의 영향과 대체 원인 모두 추가 확인이 필요하다는 점이 드러납니다.'],['추가로 필요한 자료',missing],['분석의 한계','이 화면은 AI 서버에 연결되지 않은 시연 분석입니다. 사건 기록의 구조에 따라 미리 작성한 검토 문장을 표시합니다. 실제 현장 자료에 대한 과학적 결론이 아닙니다.']];
+const lead=document.createElement('div');lead.className='aiLead';lead.textContent=headline;$('aiOutput').appendChild(lead);sections.forEach(([h,t])=>{const d=document.createElement('div');d.className='aiSection';const hh=document.createElement('h4');hh.textContent=h;const pp=document.createElement('p');pp.textContent=t;d.append(hh,pp);$('aiOutput').appendChild(d)});const detail=document.createElement('details');detail.className='aiDetails';const sum=document.createElement('summary');sum.textContent='조금 더 자세히 살펴보기';const pre=document.createElement('pre');pre.textContent=JSON.stringify(buildCaseRecord(),null,2);detail.append(sum,pre);$('aiOutput').appendChild(detail);analysisComplete=true;$('toVerdict').disabled=false;$('runAnalysis').textContent='분석 다시 보기';}
+function beginVerdict(){hidePanels();active=6;$('verdictPanel').classList.add('active');$('pageTitle').textContent='최종 판결';$('submitVerdict').disabled=!verdictChoice;nav()}
+function chooseVerdict(v){verdictChoice=v;document.querySelectorAll('.verdictChoice').forEach(b=>b.classList.toggle('selected',b.dataset.verdict===v));$('submitVerdict').disabled=false}
+function submitVerdict(){if(!verdictChoice)return;verdictText=$('verdictReason').value.trim();if(verdictText.length<12){$('verdictResult').textContent='판결 이유를 조금 더 구체적으로 작성해 주십시오. 선택한 근거 또는 아직 확인되지 않은 점을 포함해 주시면 됩니다.';$('verdictResult').classList.add('show');return}const labels={wolf:'늑대 측 주장이 더 설득력 있음',sheep:'양 측 반론이 더 설득력 있음',mixed:'여러 요인이 함께 작용했을 가능성',insufficient:'현재 자료만으로 판단하기 어려움'};$('verdictResult').innerHTML='';const h=document.createElement('h4');h.textContent='배심원 판결 기록';const p=document.createElement('p');p.textContent='선택한 판결: '+labels[verdictChoice];const q=document.createElement('p');q.textContent='판결 이유: '+verdictText;$('verdictResult').append(h,p,q);$('verdictResult').classList.add('show');unlocked=Math.max(unlocked,7);$('submitVerdict').textContent='판결 확정 완료';$('submitVerdict').disabled=true;nav();}
+function beginEnding(){hidePanels();active=7;$('endingPanel').classList.add('active');$('pageTitle').textContent='사건 이후';const endings={wolf:['초원 회복을 위한 관리가 시작되다','배심원은 양들의 섭식 활동이 초원 변화에 중요한 영향을 주었다는 늑대 측 주장을 더 설득력 있다고 판단했습니다.','양들의 섭식량과 식생 변화를 지속적으로 살피고, 초원이 회복할 수 있도록 방목 범위와 이용 방식을 조정해야 합니다.','한 가지 원인을 중요하게 보았더라도, 다른 환경 요인을 계속 관찰해야 한다는 점을 기억해 주십시오.'],sheep:['원인을 더 넓게 살피기로 하다','배심원은 양들의 책임을 특정하기에는 근거가 부족하며 다른 원인을 함께 살펴야 한다는 양 측 반론을 더 설득력 있다고 판단했습니다.','기후와 토양, 토지 이용, 여러 초식동물의 활동을 함께 조사해야 합니다. 양들의 영향이 없다고 단정하지 않고 실제 기여도를 확인하는 과정도 필요합니다.','책임을 한쪽에 돌리기 전에 대체 원인도 자료로 확인해야 한다는 점을 기억해 주십시오.'],mixed:['함께 작용한 원인을 살피다','배심원은 양들의 섭식과 환경 요인 등 여러 원인이 함께 영향을 주었을 가능성을 인정했습니다.','초원 이용을 조정하는 동시에 기후·토양·인간 활동을 함께 조사하고, 각 요인의 영향을 장기간 비교해야 합니다.','복잡한 환경 문제에는 하나의 원인만으로 설명하기 어려운 경우가 있다는 점을 기억해 주십시오.'],insufficient:['판단을 유보하고 조사를 이어가다','배심원은 현재 자료만으로 원인과 책임의 정도를 충분히 판단하기 어렵다고 결정했습니다.','추가 현장 조사와 장기간의 자료 수집을 진행한 뒤 다시 검토해야 합니다. 판단을 유보하는 것은 책임을 외면하는 것이 아니라 근거가 마련될 때까지 결론을 서두르지 않는 선택입니다.','확실하지 않은 부분을 인정하고 필요한 자료를 요청하는 것 역시 신중한 판단의 일부입니다.']};const e=endings[verdictChoice||'insufficient'];$('endingTitle').textContent=e[0];$('endingLead').textContent=e[1];$('endingTask').textContent=e[2];$('endingReflection').textContent=e[3];nav()}
+
 $('toggleStages').addEventListener('click',()=>{const nav=$('stageNav'),open=nav.hidden;nav.hidden=!open;$('toggleStages').setAttribute('aria-expanded',String(open));$('stageToggleMark').textContent=open?'－':'＋'});
-$('start').addEventListener('click',()=>{screen('game');hub()});$('toTitle').addEventListener('click',()=>screen('title'));$('begin').addEventListener('click',()=>{if(beginTarget==='exam')beginCrossExam();else if(beginTarget==='strategy')beginStrategy();else if(beginTarget==='evidence')showStage(2);else if(beginTarget==='ai')showStage(5);else showStage(0)});$('rules').addEventListener('click',rules);$('back').addEventListener('click',hub);$('continue').addEventListener('click',()=>{if(active===0){unlocked=Math.max(unlocked,1);beginOpening()}else if(active===1)beginOpening();else if(active===2)beginEvidence()});$('nextLine').addEventListener('click',nextLine);$('confirm').addEventListener('click',confirmOpening);document.querySelector('.stages').addEventListener('click',e=>{const b=e.target.closest('.stage');if(!b)return;const i=Number(b.dataset.i);if(i<=unlocked){showStage(i);$('stageNav').hidden=true;$('toggleStages').setAttribute('aria-expanded','false');$('stageToggleMark').textContent='＋'}});document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.choice)));
+$('start').addEventListener('click',()=>{screen('game');hub()});$('toTitle').addEventListener('click',()=>screen('title'));$('begin').addEventListener('click',()=>{if(beginTarget==='exam')beginCrossExam();else if(beginTarget==='strategy')beginStrategy();else if(beginTarget==='evidence')showStage(2);else if(beginTarget==='ai')showStage(5);else if(beginTarget==='verdict')showStage(6);else showStage(0)});$('rules').addEventListener('click',rules);$('back').addEventListener('click',hub);$('continue').addEventListener('click',()=>{if(active===0){unlocked=Math.max(unlocked,1);beginOpening()}else if(active===1)beginOpening();else if(active===2)beginEvidence()});$('nextLine').addEventListener('click',nextLine);$('confirm').addEventListener('click',confirmOpening);document.querySelector('.stages').addEventListener('click',e=>{const b=e.target.closest('.stage');if(!b)return;const i=Number(b.dataset.i);if(i<=unlocked){showStage(i);$('stageNav').hidden=true;$('toggleStages').setAttribute('aria-expanded','false');$('stageToggleMark').textContent='＋'}});document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.choice)));
 document.querySelectorAll('.eCard').forEach(b=>b.addEventListener('click',()=>openEvidence(b.dataset.evidence)));$('toggleEvidence').addEventListener('click',toggleEvidence);$('submitEvidence').addEventListener('click',submitEvidence);$('evidenceFinish').addEventListener('click',finishEvidence);$('evidenceBack').addEventListener('click',hub);
 document.querySelectorAll('.examTab').forEach(b=>b.addEventListener('click',()=>{activeWitness=b.dataset.witness;renderExam()}));$('finishExam').addEventListener('click',finishExam);$('examBack').addEventListener('click',hub);
 document.querySelectorAll('.strategyGrid').forEach(group=>group.addEventListener('click',e=>{const b=e.target.closest('.strategyChoice');if(b)chooseStrategy(group.dataset.group,b.dataset.value)}));$('submitStrategy').addEventListener('click',submitStrategy);$('resetStrategy').addEventListener('click',resetStrategy);$('strategyDone').addEventListener('click',completeStrategy);$('strategyBack').addEventListener('click',hub);
+$('runAnalysis').addEventListener('click',runDemoAnalysis);$('aiBack').addEventListener('click',hub);$('toVerdict').addEventListener('click',()=>{if(analysisComplete){unlocked=Math.max(unlocked,6);beginVerdict()}});
+$('verdictChoices').addEventListener('click',e=>{const b=e.target.closest('.verdictChoice');if(b)chooseVerdict(b.dataset.verdict)});$('submitVerdict').addEventListener('click',submitVerdict);$('verdictBack').addEventListener('click',beginAI);
+$('restartCase').addEventListener('click',()=>location.reload());$('copyPrompt').addEventListener('click',()=>{const t=ANALYSIS_PROMPT;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>{$('copyPrompt').textContent='복사 완료'}).catch(()=>{$('copyPrompt').textContent='복사할 수 없습니다. 직접 선택해 복사해 주세요.'})}else{$('copyPrompt').textContent='기기에서 직접 선택해 복사해 주세요.'}});
 })();
 </script></body></html>

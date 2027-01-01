@@ -17,6 +17,149 @@
 .evidence{display:none}.evidence.active{display:block}.evidenceIntro{font-size:12px;line-height:1.8;color:#625749;margin:8px 0 12px}.evidenceNotice{background:#f4ead7;border:1px solid #d3bd92;padding:12px;font-size:11px;line-height:1.8;margin:12px 0 16px;color:#5d503e}.evidenceGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.eCard{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:165px;text-align:left;padding:13px;background:#f8f1e4;border:1px solid #cdbb9b;color:#30271f;border-radius:3px;transition:border-color .18s,background .18s,transform .18s}.eCard:active{transform:scale(.985)}.eCard.selected{border:2px solid #60734f;background:#edf0e6;padding:12px}.eNum{font-size:9px;letter-spacing:.12em;color:#8a704a;font-weight:800}.eIcon{font-size:25px}.eCard strong{font:700 14px 'Gowun Batang',serif}.eSummary{font-size:10px;line-height:1.6;color:#776957}.eStatus{font-size:10px;color:#60734f;font-weight:800;margin-top:auto}.eDetail{background:#eee5d4;border:1px solid #d3c3a4;padding:14px;margin-top:14px;min-height:125px}.eDetailHead{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.eDetailHead .tag{margin:0}.eDetailHead strong{font:700 17px 'Gowun Batang',serif}.eDetail p{font-size:12px;line-height:1.85;color:#625749;margin:10px 0}.eQuestion{font-size:11px;line-height:1.8;color:#6a573c;border-left:3px solid #b9955c;padding:7px 10px;background:#f7efdf}.eDetailActions{display:flex;justify-content:flex-end;margin-top:10px}.submissionBar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:13px;background:#e7dcc7;border:1px solid #cbbb9e}.submissionBar div{display:flex;flex-direction:column;gap:3px;font-size:12px}.submissionBar span{font-size:10px;color:#776957}.submissionBar button:disabled{opacity:.45;cursor:not-allowed}.record{margin-top:14px;border-top:1px solid #d3c3a4;padding-top:12px}.record h4{font:700 16px 'Gowun Batang',serif;margin:0 0 7px}.record p,.record li{font-size:11px;line-height:1.8;color:#625749}.record ul{padding-left:20px;margin:5px 0}.eCard:focus-visible{outline:3px solid #d5a64e;outline-offset:2px}
 
 @media(max-width:760px){.layout{grid-template-columns:1fr;padding:10px;gap:10px}.sidebar{padding:10px}.stages{display:flex;overflow-x:auto;gap:4px}.stage{min-width:106px;width:auto;padding:7px;font-size:10px}.track{margin-bottom:0}.hub{grid-template-columns:1fr}.evidenceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.court{height:270px}.courtanimal{height:37%;width:28%}.judgebench{top:36%;height:17%}.court .arch{height:28%}.top{padding:0 10px}.brand{font-size:11px}.panel{padding:14px}}@media(max-width:420px){.court{height:240px}.courtanimal{height:34%}.case{font-size:8px}.intro{font-size:13px}}
+
+
+/* =========================================================
+   BUILD 05 · MODERN COURTROOM UI / READABILITY PASS
+   기존 게임 기능과 선택·제출 흐름은 유지하고 시각 표현만 개선
+   ========================================================= */
+:root{
+  --ui-bg:#edf1f4;
+  --ui-panel:#ffffff;
+  --ui-panel-soft:#f5f8fa;
+  --ui-ink:#1d2b36;
+  --ui-muted:#536473;
+  --ui-line:#cbd5de;
+  --ui-navy:#172b3a;
+  --ui-navy-2:#263f50;
+  --ui-teal:#286b70;
+  --ui-teal-soft:#e4f0ef;
+  --ui-gold:#bd914d;
+  --ui-gold-soft:#f5eddf;
+}
+body{background:var(--ui-bg);color:var(--ui-ink)}
+#game{background:var(--ui-bg)}
+.top{background:var(--ui-navy);border-bottom:3px solid var(--ui-teal);color:#f5f8fa;min-height:60px;height:auto;padding:9px 20px}
+.brand{font-size:15px;color:#fff}
+.top button{color:#f5f8fa;font-size:13px;border-radius:5px;padding:9px 12px}
+.top button:hover{background:rgba(255,255,255,.1)}
+.layout{width:min(1500px,100%);padding:20px;grid-template-columns:230px minmax(0,1fr);gap:18px}
+.sidebar{background:#e2e9ee;border:1px solid var(--ui-line);border-radius:9px;padding:15px;box-shadow:0 3px 12px rgba(24,43,58,.05)}
+.sidebar h2{font-size:18px;color:var(--ui-navy)}
+.small{font-size:11px;color:var(--ui-muted);margin:6px 0 13px}
+.track{height:6px;background:#c6d1d9;border-radius:99px;overflow:hidden}
+.fill{background:var(--ui-teal);border-radius:99px}
+.stages{gap:6px}
+.stage{font-size:12px;line-height:1.45;color:#455766;padding:10px 8px;border-radius:6px}
+.stage .n{width:25px;height:25px;font-size:11px;border-color:#9eafb9;color:#334957}
+.stage.active{background:#fff;border:1px solid #9bb8ba;color:var(--ui-navy);box-shadow:0 2px 7px rgba(24,43,58,.06)}
+.stage.done .n{background:var(--ui-teal);border-color:var(--ui-teal)}
+.stage.locked{opacity:.55}
+.heading{margin-bottom:14px;align-items:center}
+.kicker{font-size:11px;letter-spacing:.14em;color:#456873}
+.heading h2{color:var(--ui-navy);font-size:clamp(23px,3vw,32px);line-height:1.3}
+.case{font-size:11px;color:#435563;background:#fff;border:1px solid var(--ui-line);border-radius:5px;padding:8px 10px}
+.panel{background:var(--ui-panel);border:1px solid var(--ui-line);border-radius:9px;padding:20px;box-shadow:0 4px 16px rgba(24,43,58,.045)}
+.panel h3{font-size:22px;line-height:1.4;color:var(--ui-navy);margin-bottom:10px}
+.panel p{font-size:14px;line-height:1.85;color:#354754}
+.hub{gap:20px}
+.nextcard{background:var(--ui-panel-soft);border-left:4px solid var(--ui-teal);border-radius:5px;padding:16px}
+.nextcard span{font-size:11px;color:#526674;letter-spacing:.1em}
+.nextcard strong{font-size:18px;color:var(--ui-navy);margin:8px 0}
+.nextcard p{font-size:13px;line-height:1.8}
+.primary{background:var(--ui-navy-2);border:1px solid var(--ui-navy-2);color:#fff;border-radius:6px;padding:12px 19px;font-size:14px;letter-spacing:0;box-shadow:0 2px 5px rgba(23,43,58,.12)}
+.primary:hover{background:#31566a;border-color:#31566a}
+.secondary{background:#fff;border:1px solid #9eafb9;color:#243b4a;border-radius:6px;padding:11px 17px;font-size:14px}
+.secondary:hover{background:#f1f5f7}
+.info{background:#f0f5f7;border:1px solid #d4e0e5;border-left:4px solid var(--ui-teal);border-radius:5px;padding:15px;margin:15px 0;font-size:14px;line-height:1.85;color:#304552}
+.note{font-size:12px;line-height:1.7;color:#586b78;margin-top:12px}
+.dialoguebox{background:#f4f7f9;border:1px solid #d2dce3;border-radius:7px;padding:18px;margin:14px 0}
+.speaker{font-size:11px;letter-spacing:.12em;color:#3d6970;margin-bottom:9px}
+.dialogue{font-size:17px;line-height:1.95;color:#1e303c}
+.dialoguecontrols{margin-top:14px}
+.step{font-size:12px;color:#536775}
+.choices{gap:10px;margin:16px 0}
+.choice{background:#fff;border:1px solid #cbd6de;color:#263946;border-radius:7px;padding:14px 15px;font-size:14px;line-height:1.8}
+.choice:hover{border-color:#6d9698;background:#f7fbfb}
+.choice.selected{border:2px solid var(--ui-teal);background:var(--ui-teal-soft);padding:13px 14px}
+.feedback{background:#eaf3ef;border:1px solid #b9d4c9;border-left:4px solid #3d8068;border-radius:6px;padding:14px;font-size:13px;line-height:1.85;color:#23483b}
+.tag{font-size:10px;letter-spacing:.08em;color:#3c6267;background:#edf4f4;border:1px solid #c7dada;border-radius:4px;padding:5px 8px}
+.foot{font-size:10px;color:#5b6b76;margin-top:15px}
+/* Evidence cards */
+.evidenceIntro{font-size:14px;line-height:1.85;color:#354754;margin:10px 0 14px}
+.evidenceNotice{background:var(--ui-gold-soft);border:1px solid #e0cfad;border-left:4px solid var(--ui-gold);border-radius:6px;padding:14px;font-size:13px;line-height:1.85;margin:14px 0 17px;color:#4a4031}
+.evidenceGrid{gap:12px}
+.eCard{min-height:175px;gap:9px;padding:15px;background:#fff;border:1px solid #cbd6de;border-radius:8px;color:#243744;box-shadow:0 2px 7px rgba(24,43,58,.035)}
+.eCard:hover{border-color:#7da2a4;box-shadow:0 4px 12px rgba(24,43,58,.08)}
+.eCard.selected{border:2px solid var(--ui-teal);background:#edf5f4;padding:14px}
+.eNum{font-size:10px;letter-spacing:.1em;color:#54747a}
+.eIcon{font-size:27px}
+.eCard strong{font-size:15px;line-height:1.45;color:#1d3442}
+.eSummary{font-size:12px;line-height:1.65;color:#536572}
+.eStatus{font-size:11px;color:#286b70}
+.eDetail{background:#f4f7f9;border:1px solid #d1dce3;border-radius:7px;padding:16px;margin-top:15px;min-height:130px}
+.eDetailHead{gap:10px}
+.eDetailHead strong{font-size:18px;color:#1d3442}
+.eDetail p{font-size:14px;line-height:1.9;color:#354754;margin:12px 0}
+.eQuestion{font-size:13px;line-height:1.85;color:#405867;border-left:4px solid var(--ui-gold);padding:10px 12px;background:#fff;border-radius:0 5px 5px 0}
+.eDetailActions{margin-top:13px}
+.submissionBar{background:#e5edf1;border:1px solid #c7d4dc;border-radius:7px;padding:15px;margin-top:15px}
+.submissionBar div{font-size:14px;color:#233b49}
+.submissionBar span{font-size:12px;color:#536775}
+.submissionBar button:disabled{opacity:.5}
+.record{border-top:1px solid #d2dce3;padding-top:14px;margin-top:16px}
+.record h4{font-size:17px;color:#203746;margin-bottom:9px}
+.record p,.record li{font-size:13px;line-height:1.85;color:#405360}
+/* Court stage: preserve existing artwork, improve label contrast */
+.court{border-color:#263e4b;box-shadow:0 12px 28px rgba(17,34,45,.16)}
+.courtlabel{font-size:11px;color:#fff4df;text-shadow:0 1px 4px rgba(0,0,0,.85)}
+/* Title screen: bring typography closer to the modern courtroom palette */
+#title{background:radial-gradient(ellipse at 50% 18%,#3e5a66,#172b3a 72%);color:#f5f8fa}
+#title .eyebrow{color:#d8c18f}
+#title .subtitle{color:#d7e0e4}
+#title .intro{color:#e4ebee;font-size:16px;line-height:1.95}
+#title .primary{background:#d3ad69;border-color:#e4c98f;color:#1d2b36}
+#title .primary:hover{background:#e0bd7e}
+/* Tablet and mobile readability */
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr;padding:14px;gap:12px}
+ .sidebar{padding:12px}
+ .stage{min-width:112px;font-size:11px}
+ .panel{padding:17px}
+}
+@media(max-width:760px){
+ .top{padding:9px 12px}
+ .brand{font-size:12px}
+ .layout{padding:11px;gap:10px}
+ .sidebar{padding:10px}
+ .stages{gap:5px}
+ .stage{min-width:112px;padding:9px 8px;font-size:11px}
+ .stage .n{width:23px;height:23px}
+ .hub{grid-template-columns:1fr;gap:13px}
+ .heading{align-items:flex-start;flex-direction:column}
+ .case{white-space:normal}
+ .panel{padding:15px}
+ .panel p{font-size:14px}
+ .dialogue{font-size:16px;line-height:1.9}
+ .evidenceGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .eCard{min-height:160px;padding:12px}
+ .eCard.selected{padding:11px}
+ .eSummary{font-size:11px}
+ .submissionBar{align-items:flex-start;flex-direction:column}
+ .submissionBar button{width:100%}
+ .actions button{min-height:43px}
+}
+@media(max-width:420px){
+ .heading h2{font-size:23px}
+ .panel h3{font-size:20px}
+ .evidenceGrid{grid-template-columns:1fr 1fr}
+ .eCard strong{font-size:14px}
+ .eSummary{font-size:11px}
+ .eDetail p{font-size:13px}
+ .eQuestion{font-size:12px}
+ .primary,.secondary{font-size:13px}
+}
+
 </style>
 </head>
 <body>

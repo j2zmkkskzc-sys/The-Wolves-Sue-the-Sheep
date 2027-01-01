@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -5,11 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Wolves Sue the Sheep</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo",sans-serif;background:#17231d;color:#fff}
+body{margin:0;font-family:"Noto Sans KR",sans-serif;background:#17231d;color:white}
 button{font-family:inherit;cursor:pointer}
 #app{min-height:100vh;overflow:hidden}
 .screen{display:none;min-height:100vh;position:relative;overflow:hidden}
@@ -24,25 +25,19 @@ p{line-height:1.85}
 .btn:hover{transform:translateY(-3px);background:#f0d9a4}
 .btn.secondary{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:white}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.panel{background:rgba(23,34,28,.88);border:1px solid rgba(255,255,255,.17);border-radius:18px;padding:24px;backdrop-filter:blur(8px)}
+.panel{background:rgba(23,34,28,.88);border:1px solid rgba(255,255,255,.17);border-radius:18px;padding:24px}
 .small-label{color:#dfc58e;font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:10px}
 
-/* 캐릭터 공통 */
-.animal{display:block;width:clamp(110px,18vw,190px);height:auto;margin:0 auto;overflow:visible;filter:drop-shadow(0 10px 8px rgba(0,0,0,.25))}
+/* 캐릭터 */
+.animal{display:block;width:clamp(110px,18vw,190px);height:auto;margin:auto;filter:drop-shadow(0 10px 8px rgba(0,0,0,.25))}
 .animal.angry{animation:angry .7s ease-in-out infinite alternate}
 .animal.worried{animation:worried 1.8s ease-in-out infinite}
-.animal.sad{animation:sad 2.2s ease-in-out infinite}
-.animal.calm{animation:calm 3s ease-in-out infinite}
-/* 방향은 주장·반론 장면에서만 적용 */
 .animal.face-right{transform:scaleX(1)}
-.animal.face-left{transform:scaleX(-1)}
 @keyframes angry{from{translate:-2px 0;rotate:-1deg}to{translate:2px 0;rotate:1deg}}
 @keyframes worried{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -6px;rotate:2deg}}
-@keyframes sad{0%,100%{translate:0 0;rotate:-5deg}50%{translate:0 3px;rotate:-7deg}}
-@keyframes calm{0%,100%{translate:0 0}50%{translate:0 -4px}}
 
-/* 메인 화면 */
-#home{background:linear-gradient(180deg,rgba(20,35,27,.25),rgba(15,28,22,.9)),linear-gradient(#819b84 0%,#526e55 48%,#283f31 100%);justify-content:center;text-align:center}
+/* 메인 */
+#home{background:linear-gradient(180deg,rgba(20,35,27,.25),rgba(15,28,22,.9)),linear-gradient(#819b84,#526e55 48%,#283f31);justify-content:center;text-align:center}
 .home-sun{position:absolute;width:180px;height:180px;border-radius:50%;background:#e6c98b;top:12%;right:17%;opacity:.85}
 .home-mountain{position:absolute;bottom:0;width:0;height:0;border-left:35vw solid transparent;border-right:35vw solid transparent;border-bottom:45vh solid #344e3b}
 .home-mountain.one{left:-12%}
@@ -52,7 +47,7 @@ p{line-height:1.85}
 .home-animals{display:flex;justify-content:center;align-items:flex-end;gap:clamp(15px,5vw,55px);margin:28px auto}
 .home-character{width:clamp(125px,20vw,190px);height:auto;display:block;filter:drop-shadow(0 12px 9px rgba(0,0,0,.3))}
 
-/* 황폐해진 초원 */
+/* 초원 */
 .meadow-bg{background:linear-gradient(180deg,#9bb2a0 0%,#c2c29a 48%,#8b9561 49%,#596b3f 100%);position:relative}
 .meadow-bg::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 65%,rgba(60,84,46,.5),transparent 30%),radial-gradient(ellipse at 80% 72%,rgba(57,76,41,.6),transparent 35%)}
 .dead-tree{position:absolute;bottom:12%;width:16px;height:180px;background:#4b4939;border-radius:10px;transform:rotate(7deg)}
@@ -64,17 +59,15 @@ p{line-height:1.85}
 .cracked-ground{position:absolute;bottom:0;height:26%;width:100%;background:repeating-linear-gradient(125deg,transparent 0 40px,rgba(48,48,32,.25) 41px 43px),linear-gradient(#73734c,#494d36)}
 
 /* 사건 안내 */
-#intro1{justify-content:center;background:#596b4d}
+#intro1{justify-content:center}
 #intro1 .content{text-align:center}
 .incident-card{max-width:720px;margin:22px auto;text-align:left;background:rgba(30,39,28,.83);padding:28px;border-radius:18px;border:1px solid rgba(255,255,255,.2)}
 .incident-card p{color:#f0eadb}
-
-/* 인트로 캐릭터 */
 .character-scene{display:flex;align-items:center;justify-content:center;min-height:280px;margin:20px 0}
 .character-caption{font-size:17px;font-weight:800;color:#fff2d1;margin-top:10px}
 
 /* 숲의 변화 */
-#intro4{background:linear-gradient(180deg,rgba(20,35,28,.15),rgba(18,30,23,.72)),linear-gradient(#9aa995 0%,#7f9678 45%,#42583d 46%,#293b2b 100%)}
+#intro4{background:linear-gradient(180deg,rgba(20,35,28,.15),rgba(18,30,23,.72)),linear-gradient(#9aa995,#7f9678 45%,#42583d 46%,#293b2b)}
 .forest-layer{position:absolute;inset:0;overflow:hidden}
 .forest-tree{position:absolute;bottom:12%;font-size:clamp(65px,10vw,120px);opacity:.85}
 .forest-tree.t1{left:3%}.forest-tree.t2{left:18%;bottom:17%}.forest-tree.t3{right:4%}.forest-tree.t4{right:21%;bottom:17%}
@@ -84,7 +77,7 @@ p{line-height:1.85}
 .cause strong{display:block;margin-bottom:5px}
 .cause span{color:#d8dfd3;font-size:13px;line-height:1.5}
 
-/* 법정 배경 */
+/* 법정 */
 .court-bg{background:linear-gradient(180deg,rgba(20,22,25,.2),rgba(12,18,16,.75)),linear-gradient(90deg,#4d3b31,#8b7055 50%,#4d3b31);position:relative}
 .court-bg::before{content:"";position:absolute;width:100%;height:58%;top:0;background:repeating-linear-gradient(90deg,transparent 0 12%,rgba(37,27,22,.7) 12.5% 14%,transparent 14.5% 25%);opacity:.65}
 .court-window{position:absolute;top:8%;left:50%;transform:translateX(-50%);width:230px;height:180px;border:12px solid #4a3529;background:linear-gradient(#a6b5a2,#d0b78b);border-radius:100px 100px 0 0;opacity:.65}
@@ -116,12 +109,45 @@ p{line-height:1.85}
 .point-number{width:29px;height:29px;flex-shrink:0;border-radius:50%;background:#d5bd86;color:#263329;display:grid;place-items:center;font-weight:900}
 .argument-footer{margin-top:15px}
 
-/* 확인 완료 */
+/* 증거 화면 */
+.evidence-content{width:min(1050px,92%);margin:auto;padding:34px 0;position:relative;z-index:3}
+.evidence-intro{text-align:center;max-width:780px;margin:0 auto 24px}
+.evidence-card{background:rgba(23,34,28,.92);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.evidence-tag{display:inline-block;color:#263329;background:#ddc58f;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:900;letter-spacing:1px;margin-bottom:12px}
+.evidence-visual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.land-panel{border-radius:15px;min-height:185px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;position:relative}
+.land-panel::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.58))}
+.land-panel>*{position:relative;z-index:1}
+.land-panel.past{background:linear-gradient(#a9c6b0 0 45%,#6f995b 46% 68%,#41613b 69%)}
+.land-panel.now{background:linear-gradient(#aab4a1 0 45%,#9b916b 46% 68%,#615c43 69%)}
+.land-emoji{font-size:42px;letter-spacing:8px;margin-bottom:auto}
+.land-panel strong{font-size:20px}
+.land-panel span{font-size:13px;color:#f0eadb}
+.evidence-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.fact{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:15px;border-radius:13px;line-height:1.7}
+.fact b{display:block;color:#e7cc96;margin-bottom:5px}
+.evidence-note{font-size:12px;color:#c9d0c5;border-left:3px solid #d7bd83;padding:9px 12px;background:rgba(255,255,255,.06);margin-top:16px}
+.population-chart{display:grid;gap:15px;margin:22px 0}
+.population-row{display:grid;grid-template-columns:115px 1fr;gap:12px;align-items:center}
+.population-label{font-weight:800}
+.bar-track{height:22px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#9dbb82,#d7bd83)}
+.bar-fill.predator{background:linear-gradient(90deg,#8b9caa,#d7bd83)}
+.chart-caption{font-size:12px;color:#c9d0c5;margin-top:5px}
+.food-chain{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:26px 0}
+.food-node{min-width:125px;text-align:center;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:17px 12px}
+.food-node .emoji{font-size:42px;display:block;margin-bottom:8px}
+.food-arrow{font-size:26px;color:#e4c98f;font-weight:900}
+.impact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.impact{background:rgba(255,255,255,.07);border-radius:14px;padding:16px;line-height:1.7}
+.impact strong{display:block;color:#e7cc96;margin-bottom:5px}
+
+/* 완료 */
 #complete{justify-content:center;text-align:center}
 .complete-card{max-width:700px;margin:auto;background:rgba(25,31,27,.9);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:35px}
 .complete-symbol{font-size:65px;margin-bottom:12px}
 
-/* 모바일 및 태블릿 */
+/* 모바일 */
 @media(max-width:700px){
  .content{padding:35px 0}
  .home-character{width:125px}
@@ -139,97 +165,95 @@ p{line-height:1.85}
  .wolf-layout .argument-summary{order:2}
  .incident-card{padding:20px}
  .court-window{width:160px;height:130px}
+ .evidence-visual,.evidence-facts,.impact-grid{grid-template-columns:1fr}
+ .land-panel{min-height:150px}
+ .population-row{grid-template-columns:90px 1fr}
+ .food-node{min-width:100px;padding:13px 9px}
+ .food-node .emoji{font-size:34px}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
+
 <body>
 <div id="app">
 
-<!-- SVG 캐릭터 라이브러리: 기본 늑대는 오른쪽, 기본 양은 왼쪽을 향하는 옆모습 -->
+<!-- SVG 캐릭터 라이브러리 -->
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden">
  <symbol id="wolf-character" viewBox="0 0 240 260">
   <path d="M55 175 Q5 145 24 110 Q48 130 76 150" fill="#77716B" stroke="#423D39" stroke-width="6"/>
   <ellipse cx="110" cy="175" rx="66" ry="57" fill="#827B73" stroke="#423D39" stroke-width="6"/>
   <ellipse cx="122" cy="187" rx="38" ry="40" fill="#C6BDB0"/>
-  <path d="M72 207 L66 245 L91 245 L99 208" fill="#6C655F" stroke="#423D39" stroke-width="5"/>
-  <path d="M137 208 L145 245 L170 245 L163 203" fill="#6C655F" stroke="#423D39" stroke-width="5"/>
-  <path d="M91 75 L80 13 L130 55 Z" fill="#77716B" stroke="#423D39" stroke-width="6"/>
-  <path d="M151 70 L171 15 L187 85 Z" fill="#77716B" stroke="#423D39" stroke-width="6"/>
+  <path d="M72 207 L66 245 L91 245 L99 208 M137 208 L145 245 L170 245 L163 203" fill="#6C655F" stroke="#423D39" stroke-width="5"/>
+  <path d="M91 75 L80 13 L130 55 Z M151 70 L171 15 L187 85 Z" fill="#77716B" stroke="#423D39" stroke-width="6"/>
   <path d="M72 76 Q108 38 165 64 Q205 82 207 123 Q211 158 168 174 Q123 190 82 153 Q53 128 72 76 Z" fill="#898179" stroke="#423D39" stroke-width="6"/>
   <path d="M157 113 Q198 105 222 135 Q210 163 166 158 Q145 146 157 113 Z" fill="#D4C7B8" stroke="#423D39" stroke-width="5"/>
   <path d="M211 129 Q226 125 230 138 Q222 150 208 143 Z" fill="#292523"/>
   <path d="M145 91 L174 98" stroke="#302925" stroke-width="7" stroke-linecap="round"/>
-  <ellipse cx="163" cy="108" rx="7" ry="10" fill="#211E1C"/><circle cx="165" cy="105" r="2.5" fill="white"/>
+  <ellipse cx="163" cy="108" rx="7" ry="10" fill="#211E1C"/>
+  <circle cx="165" cy="105" r="2.5" fill="white"/>
   <path d="M179 151 Q194 163 207 150" fill="none" stroke="#49332D" stroke-width="4"/>
-  <path d="M92 151 L105 168 L119 151 L130 170 L145 153" fill="#D8CEC1" stroke="#423D39" stroke-width="3"/>
  </symbol>
+
  <symbol id="sheep-character" viewBox="0 0 240 260">
-  <path d="M78 193 L72 244 L96 244 L105 198" fill="#F1E4CE" stroke="#665B4F" stroke-width="5"/>
-  <path d="M139 195 L147 244 L170 244 L164 192" fill="#F1E4CE" stroke="#665B4F" stroke-width="5"/>
+  <path d="M78 193 L72 244 L96 244 L105 198 M139 195 L147 244 L170 244 L164 192" fill="#F1E4CE" stroke="#665B4F" stroke-width="5"/>
   <ellipse cx="120" cy="173" rx="77" ry="57" fill="#F8F0DF" stroke="#9A8A76" stroke-width="5"/>
   <g fill="#FFF8E9" stroke="#B7A993" stroke-width="4">
-   <circle cx="65" cy="142" r="27"/><circle cx="91" cy="119" r="29"/><circle cx="125" cy="113" r="31"/><circle cx="158" cy="127" r="29"/>
-   <circle cx="178" cy="153" r="27"/><circle cx="151" cy="177" r="27"/><circle cx="105" cy="182" r="28"/><circle cx="72" cy="176" r="25"/>
+   <circle cx="65" cy="142" r="27"/><circle cx="91" cy="119" r="29"/>
+   <circle cx="125" cy="113" r="31"/><circle cx="158" cy="127" r="29"/>
+   <circle cx="178" cy="153" r="27"/><circle cx="151" cy="177" r="27"/>
+   <circle cx="105" cy="182" r="28"/><circle cx="72" cy="176" r="25"/>
   </g>
-  <path d="M72 76 Q25 48 25 82 Q39 110 83 107" fill="#D9B9A5" stroke="#806D60" stroke-width="5"/>
-  <path d="M164 78 Q204 48 213 78 Q201 106 165 108" fill="#D9B9A5" stroke="#806D60" stroke-width="5"/>
+  <path d="M72 76 Q25 48 25 82 Q39 110 83 107 M164 78 Q204 48 213 78 Q201 106 165 108" fill="#D9B9A5" stroke="#806D60" stroke-width="5"/>
   <ellipse cx="119" cy="102" rx="57" ry="62" fill="#F2DCC4" stroke="#806D60" stroke-width="5"/>
   <circle cx="118" cy="52" r="22" fill="#FFF8E9" stroke="#B7A993" stroke-width="4"/>
   <ellipse cx="91" cy="101" rx="6" ry="9" fill="#382E28"/>
-  <circle cx="89" cy="98" r="2.5" fill="white"/>
   <path d="M78 83 Q91 75 103 85" fill="none" stroke="#806D60" stroke-width="4"/>
   <ellipse cx="64" cy="128" rx="23" ry="17" fill="#F8EBDD"/>
   <path d="M43 122 Q50 113 60 120 Q57 132 46 132 Z" fill="#6D4C4B"/>
   <path d="M45 141 Q59 151 71 138" fill="none" stroke="#806D60" stroke-width="4"/>
-  <ellipse cx="84" cy="126" rx="11" ry="7" fill="#E9AFA0" opacity=".55"/>
  </symbol>
 </svg>
 
-<!-- 메인 화면: 두 캐릭터 모두 정면 -->
+<!-- 메인 화면 -->
 <section id="home" class="screen active">
- <div class="home-sun"></div><div class="home-mountain one"></div><div class="home-mountain two"></div>
+ <div class="home-sun"></div>
+ <div class="home-mountain one"></div>
+ <div class="home-mountain two"></div>
  <div class="content">
   <div class="eyebrow">SYNTAX HACKS 2026</div>
   <h1 class="home-title">THE WOLVES<br>SUE THE SHEEP</h1>
   <p class="home-subtitle">자연의 법정 · 생태계 재판</p>
   <div class="home-animals">
-   <!-- 정면 늑대 -->
-   <svg class="home-character" viewBox="0 0 220 250" xmlns="http://www.w3.org/2000/svg">
+   <svg class="home-character" viewBox="0 0 220 250">
     <ellipse cx="110" cy="190" rx="66" ry="54" fill="#817970" stroke="#403A35" stroke-width="5"/>
     <ellipse cx="110" cy="196" rx="37" ry="42" fill="#C9BDB0"/>
     <path d="M65 207 L61 244 L91 244 L94 207 M126 207 L129 244 L159 244 L155 207" fill="#6E665F" stroke="#403A35" stroke-width="5"/>
     <path d="M54 91 L43 13 L100 59 Z M166 91 L177 13 L120 59 Z" fill="#817970" stroke="#403A35" stroke-width="6"/>
-    <path d="M57 72 L58 35 L83 65 Z M163 72 L162 35 L137 65 Z" fill="#C58E83"/>
     <ellipse cx="110" cy="115" rx="69" ry="70" fill="#928980" stroke="#403A35" stroke-width="6"/>
-    <path d="M78 69 L110 45 L142 69 L128 98 L92 98 Z" fill="#777069"/>
     <path d="M64 103 Q82 91 99 103 M121 103 Q138 91 156 103" fill="none" stroke="#342D29" stroke-width="7" stroke-linecap="round"/>
-    <ellipse cx="82" cy="119" rx="8" ry="11" fill="#211E1C"/><ellipse cx="138" cy="119" rx="8" ry="11" fill="#211E1C"/>
-    <circle cx="84" cy="115" r="3" fill="white"/><circle cx="140" cy="115" r="3" fill="white"/>
+    <ellipse cx="82" cy="119" rx="8" ry="11" fill="#211E1C"/>
+    <ellipse cx="138" cy="119" rx="8" ry="11" fill="#211E1C"/>
     <ellipse cx="110" cy="151" rx="42" ry="29" fill="#D7CBBE"/>
     <path d="M96 135 Q110 125 124 135 Q123 151 110 152 Q97 151 96 135" fill="#292523"/>
-    <path d="M110 152 L110 166 M110 166 Q94 177 83 163 M110 166 Q126 177 137 163" fill="none" stroke="#49332D" stroke-width="4" stroke-linecap="round"/>
    </svg>
-   <!-- 정면 양 -->
-   <svg class="home-character" viewBox="0 0 220 250" xmlns="http://www.w3.org/2000/svg">
+
+   <svg class="home-character" viewBox="0 0 220 250">
     <ellipse cx="110" cy="190" rx="68" ry="52" fill="#F7EFDF" stroke="#B4A58F" stroke-width="5"/>
     <path d="M67 207 L64 244 L91 244 L96 207 M124 207 L129 244 L156 244 L153 207" fill="#F0DDC7" stroke="#806D60" stroke-width="5"/>
     <path d="M59 91 Q15 65 23 100 Q36 127 76 119 M161 91 Q205 65 197 100 Q184 127 144 119" fill="#E3C3AE" stroke="#806D60" stroke-width="5"/>
     <g fill="#FFF9EC" stroke="#B7A993" stroke-width="4">
      <circle cx="110" cy="55" r="26"/><circle cx="75" cy="70" r="27"/><circle cx="145" cy="70" r="27"/>
-     <circle cx="57" cy="103" r="25"/><circle cx="163" cy="103" r="25"/><circle cx="68" cy="139" r="25"/><circle cx="152" cy="139" r="25"/>
+     <circle cx="57" cy="103" r="25"/><circle cx="163" cy="103" r="25"/>
+     <circle cx="68" cy="139" r="25"/><circle cx="152" cy="139" r="25"/>
     </g>
     <ellipse cx="110" cy="113" rx="60" ry="67" fill="#F2DCC4" stroke="#806D60" stroke-width="5"/>
-    <circle cx="110" cy="54" r="22" fill="#FFF9EC" stroke="#B7A993" stroke-width="4"/>
-    <path d="M71 93 Q85 85 98 94 M122 94 Q135 85 149 93" fill="none" stroke="#806D60" stroke-width="4" stroke-linecap="round"/>
-    <ellipse cx="84" cy="111" rx="7" ry="10" fill="#382E28"/><ellipse cx="136" cy="111" rx="7" ry="10" fill="#382E28"/>
-    <circle cx="86" cy="107" r="2.5" fill="white"/><circle cx="138" cy="107" r="2.5" fill="white"/>
-    <ellipse cx="68" cy="130" rx="12" ry="7" fill="#E9AFA0" opacity=".55"/><ellipse cx="152" cy="130" rx="12" ry="7" fill="#E9AFA0" opacity=".55"/>
+    <ellipse cx="84" cy="111" rx="7" ry="10" fill="#382E28"/>
+    <ellipse cx="136" cy="111" rx="7" ry="10" fill="#382E28"/>
     <ellipse cx="110" cy="143" rx="29" ry="21" fill="#FFF3E7"/>
     <path d="M100 137 Q110 129 120 137 Q119 147 110 148 Q101 147 100 137" fill="#805D5A"/>
-    <path d="M110 148 L110 157 M110 157 Q98 167 91 157 M110 157 Q122 167 129 157" fill="none" stroke="#806D60" stroke-width="3.5" stroke-linecap="round"/>
    </svg>
   </div>
   <p>숲에서 벌어진 사건의 진실을 밝혀보세요.</p>
@@ -240,41 +264,43 @@ p{line-height:1.85}
  </div>
 </section>
 
-<!-- 인트로 1 -->
+<!-- 사건 안내 -->
 <section id="intro1" class="screen meadow-bg">
- <div class="dead-tree left"></div><div class="dead-tree right"></div><div class="cracked-ground"></div>
+ <div class="dead-tree left"></div>
+ <div class="dead-tree right"></div>
+ <div class="cracked-ground"></div>
  <div class="content">
-  <div class="eyebrow">INTRODUCTION · 01</div><h2>숲에 무슨 일이 생긴 걸까요?</h2>
+  <div class="eyebrow">INTRODUCTION · 01</div>
+  <h2>숲에 무슨 일이 생긴 걸까요?</h2>
   <div class="incident-card">
    <p>한때 푸른 풀과 나무가 가득했던 초원. 동물들은 풍요로운 자연 속에서 살아가고 있었습니다.</p>
    <p>그러나 어느 날부터 초원의 모습이 달라지기 시작했습니다. 풀은 사라지고, 나무는 말라갔으며, 동물들이 살아갈 공간도 점점 줄어들었습니다.</p>
    <p>이 변화의 책임을 두고 늑대와 양이 서로를 지목했습니다. 결국 두 동물은 자연의 법정에서 만나게 되었습니다.</p>
   </div>
-  <div class="btn-row" style="justify-content:center"><button class="btn" onclick="go('intro2')">다음</button></div>
+  <div class="btn-row" style="justify-content:center">
+   <button class="btn" onclick="go('intro2')">다음</button>
+  </div>
  </div>
 </section>
 
-<!-- 인트로 2: 정면 늑대 -->
+<!-- 늑대 소개 -->
 <section id="intro2" class="screen meadow-bg">
- <div class="dead-tree left"></div><div class="cracked-ground"></div>
+ <div class="dead-tree left"></div>
+ <div class="cracked-ground"></div>
  <div class="content" style="text-align:center">
-  <div class="eyebrow">INTRODUCTION · 02</div><h2>늑대의 등장</h2>
+  <div class="eyebrow">INTRODUCTION · 02</div>
+  <h2>늑대의 등장</h2>
   <div class="character-scene">
    <div>
-    <svg class="home-character" viewBox="0 0 220 250" aria-label="정면을 바라보는 늑대">
+    <svg class="home-character" viewBox="0 0 220 250">
      <ellipse cx="110" cy="190" rx="66" ry="54" fill="#817970" stroke="#403A35" stroke-width="5"/>
      <ellipse cx="110" cy="196" rx="37" ry="42" fill="#C9BDB0"/>
-     <path d="M65 207 L61 244 L91 244 L94 207 M126 207 L129 244 L159 244 L155 207" fill="#6E665F" stroke="#403A35" stroke-width="5"/>
      <path d="M54 91 L43 13 L100 59 Z M166 91 L177 13 L120 59 Z" fill="#817970" stroke="#403A35" stroke-width="6"/>
-     <path d="M57 72 L58 35 L83 65 Z M163 72 L162 35 L137 65 Z" fill="#C58E83"/>
      <ellipse cx="110" cy="115" rx="69" ry="70" fill="#928980" stroke="#403A35" stroke-width="6"/>
-     <path d="M78 69 L110 45 L142 69 L128 98 L92 98 Z" fill="#777069"/>
-     <path d="M64 103 Q82 91 99 103 M121 103 Q138 91 156 103" fill="none" stroke="#342D29" stroke-width="7" stroke-linecap="round"/>
-     <ellipse cx="82" cy="119" rx="8" ry="11" fill="#211E1C"/><ellipse cx="138" cy="119" rx="8" ry="11" fill="#211E1C"/>
-     <circle cx="84" cy="115" r="3" fill="white"/><circle cx="140" cy="115" r="3" fill="white"/>
+     <ellipse cx="82" cy="119" rx="8" ry="11" fill="#211E1C"/>
+     <ellipse cx="138" cy="119" rx="8" ry="11" fill="#211E1C"/>
      <ellipse cx="110" cy="151" rx="42" ry="29" fill="#D7CBBE"/>
      <path d="M96 135 Q110 125 124 135 Q123 151 110 152 Q97 151 96 135" fill="#292523"/>
-     <path d="M110 152 L110 166 M110 166 Q94 177 83 163 M110 166 Q126 177 137 163" fill="none" stroke="#49332D" stroke-width="4" stroke-linecap="round"/>
     </svg>
     <div class="character-caption">원고 · 늑대</div>
    </div>
@@ -283,34 +309,34 @@ p{line-height:1.85}
    <p>"숲이 이렇게 된 건 양들 때문이야! 양들이 풀을 지나치게 먹어 치우면서 초원이 황폐해진 거라고!"</p>
    <p>늑대는 초원의 변화가 양들의 과도한 풀 섭취에서 비롯되었다고 주장했습니다.</p>
   </div>
-  <div class="btn-row" style="justify-content:center"><button class="btn" onclick="go('intro3')">다음</button></div>
+  <div class="btn-row" style="justify-content:center">
+   <button class="btn" onclick="go('intro3')">다음</button>
+  </div>
  </div>
 </section>
 
-<!-- 인트로 3: 정면 양 -->
+<!-- 양 소개 -->
 <section id="intro3" class="screen meadow-bg">
- <div class="dead-tree right"></div><div class="cracked-ground"></div>
+ <div class="dead-tree right"></div>
+ <div class="cracked-ground"></div>
  <div class="content" style="text-align:center">
-  <div class="eyebrow">INTRODUCTION · 03</div><h2>양의 반박</h2>
+  <div class="eyebrow">INTRODUCTION · 03</div>
+  <h2>양의 반박</h2>
   <div class="character-scene">
    <div>
-    <svg class="home-character" viewBox="0 0 220 250" aria-label="정면을 바라보는 양">
+    <svg class="home-character" viewBox="0 0 220 250">
      <ellipse cx="110" cy="190" rx="68" ry="52" fill="#F7EFDF" stroke="#B4A58F" stroke-width="5"/>
-     <path d="M67 207 L64 244 L91 244 L96 207 M124 207 L129 244 L156 244 L153 207" fill="#F0DDC7" stroke="#806D60" stroke-width="5"/>
      <path d="M59 91 Q15 65 23 100 Q36 127 76 119 M161 91 Q205 65 197 100 Q184 127 144 119" fill="#E3C3AE" stroke="#806D60" stroke-width="5"/>
      <g fill="#FFF9EC" stroke="#B7A993" stroke-width="4">
       <circle cx="110" cy="55" r="26"/><circle cx="75" cy="70" r="27"/><circle cx="145" cy="70" r="27"/>
-      <circle cx="57" cy="103" r="25"/><circle cx="163" cy="103" r="25"/><circle cx="68" cy="139" r="25"/><circle cx="152" cy="139" r="25"/>
+      <circle cx="57" cy="103" r="25"/><circle cx="163" cy="103" r="25"/>
+      <circle cx="68" cy="139" r="25"/><circle cx="152" cy="139" r="25"/>
      </g>
      <ellipse cx="110" cy="113" rx="60" ry="67" fill="#F2DCC4" stroke="#806D60" stroke-width="5"/>
-     <circle cx="110" cy="54" r="22" fill="#FFF9EC" stroke="#B7A993" stroke-width="4"/>
-     <path d="M71 93 Q85 85 98 94 M122 94 Q135 85 149 93" fill="none" stroke="#806D60" stroke-width="4" stroke-linecap="round"/>
-     <ellipse cx="84" cy="111" rx="7" ry="10" fill="#382E28"/><ellipse cx="136" cy="111" rx="7" ry="10" fill="#382E28"/>
-     <circle cx="86" cy="107" r="2.5" fill="white"/><circle cx="138" cy="107" r="2.5" fill="white"/>
-     <ellipse cx="68" cy="130" rx="12" ry="7" fill="#E9AFA0" opacity=".55"/><ellipse cx="152" cy="130" rx="12" ry="7" fill="#E9AFA0" opacity=".55"/>
+     <ellipse cx="84" cy="111" rx="7" ry="10" fill="#382E28"/>
+     <ellipse cx="136" cy="111" rx="7" ry="10" fill="#382E28"/>
      <ellipse cx="110" cy="143" rx="29" ry="21" fill="#FFF3E7"/>
      <path d="M100 137 Q110 129 120 137 Q119 147 110 148 Q101 147 100 137" fill="#805D5A"/>
-     <path d="M110 148 L110 157 M110 157 Q98 167 91 157 M110 157 Q122 167 129 157" fill="none" stroke="#806D60" stroke-width="3.5" stroke-linecap="round"/>
     </svg>
     <div class="character-caption">피고 · 양</div>
    </div>
@@ -319,15 +345,23 @@ p{line-height:1.85}
    <p>"그건 사실이 아니야! 우리만의 잘못이라고 할 수는 없어. 숲이 변한 데에는 다른 이유도 있을 거야!"</p>
    <p>양은 초원의 황폐화가 자신들만의 책임은 아니라고 반박했습니다.</p>
   </div>
-  <div class="btn-row" style="justify-content:center"><button class="btn" onclick="go('intro4')">다음</button></div>
+  <div class="btn-row" style="justify-content:center">
+   <button class="btn" onclick="go('intro4')">다음</button>
+  </div>
  </div>
 </section>
 
-<!-- 인트로 4 -->
+<!-- 숲의 변화 원인 -->
 <section id="intro4" class="screen">
- <div class="forest-layer"><div class="forest-tree t1">🌲</div><div class="forest-tree t2">🥀</div><div class="forest-tree t3">🌳</div><div class="forest-tree t4">🪵</div></div>
+ <div class="forest-layer">
+  <div class="forest-tree t1">🌲</div>
+  <div class="forest-tree t2">🥀</div>
+  <div class="forest-tree t3">🌳</div>
+  <div class="forest-tree t4">🪵</div>
+ </div>
  <div class="content">
-  <div class="eyebrow">INTRODUCTION · 04</div><h2>숲의 변화, 정말 양들 때문일까요?</h2>
+  <div class="eyebrow">INTRODUCTION · 04</div>
+  <h2>숲의 변화, 정말 양들 때문일까요?</h2>
   <p>숲과 초원이 변화하는 데에는 다양한 원인이 작용할 수 있습니다. 이번 사건에서 살펴볼 주요 원인들을 확인해 봅시다.</p>
   <div class="cause-grid">
    <div class="cause"><div class="cause-icon">🐑</div><div><strong>초식동물의 과도한 섭식</strong><span>풀과 어린 식물이 지나치게 소비될 수 있습니다.</span></div></div>
@@ -335,15 +369,20 @@ p{line-height:1.85}
    <div class="cause"><div class="cause-icon">🪓</div><div><strong>인간의 개발과 벌목</strong><span>서식지가 줄어들고 숲의 구조가 달라질 수 있습니다.</span></div></div>
    <div class="cause"><div class="cause-icon">🔥</div><div><strong>산불과 토양 황폐화</strong><span>식생과 토양 환경이 훼손될 수 있습니다.</span></div></div>
   </div>
-  <div class="btn-row"><button class="btn" onclick="go('trialGuide')">재판 안내로 이동</button></div>
+  <div class="btn-row">
+   <button class="btn" onclick="go('trialGuide')">재판 안내로 이동</button>
+  </div>
  </div>
 </section>
 
 <!-- 재판 안내 -->
 <section id="trialGuide" class="screen court-bg">
- <div class="court-window"></div><div class="judge-bench"></div><div class="court-floor"></div>
+ <div class="court-window"></div>
+ <div class="judge-bench"></div>
+ <div class="court-floor"></div>
  <div class="content">
-  <div class="eyebrow">THE TRIAL BEGINS</div><h2>자연의 법정에 오신 것을 환영합니다.</h2>
+  <div class="eyebrow">THE TRIAL BEGINS</div>
+  <h2>자연의 법정에 오신 것을 환영합니다.</h2>
   <div class="panel">
    <p>이제 늑대와 양의 주장을 차례로 들어보겠습니다. 각자의 주장과 반론을 살펴본 뒤, 생태계 변화의 원인을 생각해 보세요.</p>
    <div class="trial-steps">
@@ -352,13 +391,17 @@ p{line-height:1.85}
     <div class="trial-step"><b>03 · 확인</b>양측 의견 정리</div>
    </div>
   </div>
-  <div class="btn-row"><button class="btn" onclick="startWolf()">재판 시작</button></div>
+  <div class="btn-row">
+   <button class="btn" onclick="startWolf()">재판 시작</button>
+  </div>
  </div>
 </section>
 
-<!-- 늑대의 주장: 늑대만 오른쪽 -->
+<!-- 늑대의 주장 -->
 <section id="wolfArgument" class="screen court-bg">
- <div class="court-window"></div><div class="judge-bench"></div><div class="court-floor"></div>
+ <div class="court-window"></div>
+ <div class="judge-bench"></div>
+ <div class="court-floor"></div>
  <div class="argument-layout wolf-layout">
   <div class="speaker">
    <svg class="animal angry face-right" viewBox="0 0 240 260"><use href="#wolf-character"/></svg>
@@ -366,29 +409,38 @@ p{line-height:1.85}
    <div class="speech">양들이 풀을 지나치게 먹어 치웠습니다. 초원이 황폐해진 것은 양들의 책임입니다!</div>
   </div>
   <div class="argument-summary">
-   <div class="small-label">PLAINTIFF'S ARGUMENT</div><h2>늑대의 주장</h2>
+   <div class="small-label">PLAINTIFF'S ARGUMENT</div>
+   <h2>늑대의 주장</h2>
    <p class="summary-intro">늑대는 초원의 황폐화가 양들의 행동에서 비롯되었다고 주장합니다.</p>
    <div class="argument-point"><span class="point-number">1</span><div><strong>과도한 풀 섭취</strong><br>양들이 풀을 지나치게 먹어 초원의 식물이 줄어들었다.</div></div>
    <div class="argument-point"><span class="point-number">2</span><div><strong>식생 회복 방해</strong><br>풀이 다시 자라기 전에 계속 소비되어 회복이 어려워졌다.</div></div>
    <div class="argument-point"><span class="point-number">3</span><div><strong>생태계 균형의 변화</strong><br>초식동물의 수와 섭식 활동이 식물의 생장에 영향을 주었다.</div></div>
-   <div class="argument-footer"><button class="btn" onclick="startSheep()">양의 반론 듣기</button></div>
+   <div class="argument-footer">
+    <button class="btn" onclick="startSheep()">양의 반론 듣기</button>
+   </div>
   </div>
  </div>
 </section>
 
-<!-- 양의 반론: 양만 왼쪽 -->
+<!-- 양의 반론 -->
 <section id="sheepArgument" class="screen court-bg">
- <div class="court-window"></div><div class="judge-bench"></div><div class="court-floor"></div>
+ <div class="court-window"></div>
+ <div class="judge-bench"></div>
+ <div class="court-floor"></div>
  <div class="argument-layout sheep-layout">
   <div class="argument-summary">
-   <div class="small-label">DEFENDANT'S REBUTTAL</div><h2>양의 반론</h2>
+   <div class="small-label">DEFENDANT'S REBUTTAL</div>
+   <h2>양의 반론</h2>
    <p class="summary-intro">양은 초원의 변화가 여러 환경적 요인과 관련되어 있다고 반박합니다.</p>
    <div class="argument-point"><span class="point-number">1</span><div><strong>기후와 가뭄</strong><br>강수량 부족과 기온 변화가 식물의 생장을 방해했을 수 있다.</div></div>
    <div class="argument-point"><span class="point-number">2</span><div><strong>인간의 영향</strong><br>개발과 벌목으로 서식지와 식물의 생육 공간이 줄어들 수 있다.</div></div>
    <div class="argument-point"><span class="point-number">3</span><div><strong>복합적인 원인</strong><br>생태계 변화는 한 가지 원인만으로 설명하기 어렵다.</div></div>
-   <div class="argument-footer"><button class="btn" onclick="go('complete')">주장과 반론 확인 완료</button></div>
+   <div class="argument-footer">
+    <button class="btn" onclick="go('evidenceGuide')">증거 자료 확인하기</button>
+   </div>
   </div>
   <div class="speaker">
+   <!-- 양 캐릭터 기본 방향이 왼쪽 -->
    <svg class="animal worried" viewBox="0 0 240 260"><use href="#sheep-character"/></svg>
    <div class="speaker-name">피고 · 양</div>
    <div class="speech">우리만의 잘못이라고 할 수는 없습니다. 기후 변화와 인간의 활동도 숲에 영향을 주었을 수 있습니다!</div>
@@ -396,33 +448,243 @@ p{line-height:1.85}
  </div>
 </section>
 
-<!-- 확인 완료: 별도 방향 클래스 없음 -->
-<section id="complete" class="screen court-bg">
- <div class="court-window"></div><div class="judge-bench"></div><div class="court-floor"></div>
- <div class="content">
-  <div class="complete-card">
-   <div class="complete-symbol">⚖️</div><div class="eyebrow">TRIAL PREPARATION COMPLETE</div>
-   <h2>양측의 주장을 모두 확인했습니다.</h2>
-   <p>늑대는 양들의 과도한 섭식이 초원 황폐화의 원인이라고 주장했습니다.</p>
-   <p>양은 기후 변화, 인간의 활동 등 여러 요인이 생태계 변화에 영향을 주었을 수 있다고 반박했습니다.</p>
-   <p>이제 양측의 주장을 바탕으로 생태계 변화의 원인을 더 깊이 살펴볼 준비가 되었습니다.</p>
-   <div class="btn-row" style="justify-content:center"><button class="btn" onclick="go('home')">메인 화면으로</button></div>
+<!-- 증거 제출 안내 -->
+<section id="evidenceGuide" class="screen court-bg">
+ <div class="court-window"></div>
+ <div class="judge-bench"></div>
+ <div class="court-floor"></div>
+ <div class="evidence-content">
+  <div class="evidence-intro">
+   <div class="eyebrow">EVIDENCE · INTRODUCTION</div>
+   <h2>이제 증거를 확인하겠습니다.</h2>
+   <p>양측의 주장이 타당한지 살펴보기 위해 초원의 변화, 동물 개체 수, 생태계 먹이 관계에 관한 자료를 확인합니다.</p>
+  </div>
+  <div class="evidence-card">
+   <div class="evidence-tag">증거 확인 순서</div>
+   <div class="trial-steps">
+    <div class="trial-step"><b>증거 01</b>초원의 변화</div>
+    <div class="trial-step"><b>증거 02</b>동물 개체 수</div>
+    <div class="trial-step"><b>증거 03</b>먹이 관계</div>
+   </div>
+   <p style="margin-top:22px">각 증거를 확인하며 하나의 원인만으로 생태계 변화를 설명할 수 있는지 생각해 보세요.</p>
+   <div class="btn-row">
+    <button class="btn" onclick="go('evidence1')">첫 번째 증거 확인</button>
+   </div>
   </div>
  </div>
 </section>
+
+<!-- 증거 1: 초원의 변화 -->
+<section id="evidence1" class="screen meadow-bg">
+ <div class="evidence-content">
+  <div class="evidence-intro">
+   <div class="eyebrow">EVIDENCE · 01</div>
+   <h2>초원은 어떻게 변했을까요?</h2>
+   <p>과거와 현재의 초원 모습을 비교해 식생과 토양에서 나타날 수 있는 변화를 살펴봅니다.</p>
+  </div>
+  <div class="evidence-card">
+   <div class="evidence-visual">
+    <div class="land-panel past">
+     <div class="land-emoji">🌳 🌿 🌼</div>
+     <strong>과거의 초원</strong>
+     <span>식물이 비교적 풍부한 상태를 가정한 예시</span>
+    </div>
+    <div class="land-panel now">
+     <div class="land-emoji">🪵 🟤 🌾</div>
+     <strong>변화한 초원</strong>
+     <span>식생이 줄고 토양이 드러난 상태를 가정한 예시</span>
+    </div>
+   </div>
+   <div class="evidence-facts">
+    <div class="fact">
+     <b>식생 감소</b>
+     풀과 어린 식물이 줄어들면 초식동물의 먹이와 다른 생물의 서식 공간도 달라질 수 있습니다.
+    </div>
+    <div class="fact">
+     <b>토양 변화</b>
+     식물의 뿌리가 줄어들면 토양이 빗물에 씻기거나 바람에 날리는 침식 위험이 커질 수 있습니다.
+    </div>
+   </div>
+   <div class="evidence-note">
+    자료 안내: 실제 특정 지역의 관측 사진이나 통계가 아닌, 초원 황폐화 과정을 설명하기 위한 개념적 비교입니다.
+   </div>
+   <div class="btn-row">
+    <button class="btn" onclick="go('evidence2')">두 번째 증거 확인</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 증거 2: 동물 개체 수 변화 -->
+<section id="evidence2" class="screen court-bg">
+ <div class="court-window"></div>
+ <div class="judge-bench"></div>
+ <div class="court-floor"></div>
+ <div class="evidence-content">
+  <div class="evidence-intro">
+   <div class="eyebrow">EVIDENCE · 02</div>
+   <h2>동물의 수는 생태계와 어떤 관계가 있을까요?</h2>
+   <p>초식동물과 육식동물의 개체 수는 먹이와 서식 환경의 영향을 주고받습니다.</p>
+  </div>
+  <div class="evidence-card">
+   <div class="evidence-tag">개체 수 변화의 개념도</div>
+   <div class="population-chart">
+    <div>
+     <div class="population-row">
+      <div class="population-label">초식동물</div>
+      <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
+     </div>
+     <div class="chart-caption">먹이 식물의 양, 포식 압력, 질병, 서식지 조건 등에 영향을 받습니다.</div>
+    </div>
+    <div>
+     <div class="population-row">
+      <div class="population-label">육식동물</div>
+      <div class="bar-track"><div class="bar-fill predator" style="width:48%"></div></div>
+     </div>
+     <div class="chart-caption">먹이가 되는 동물의 수와 서식지, 번식 조건 등에 영향을 받습니다.</div>
+    </div>
+   </div>
+   <div class="evidence-facts">
+    <div class="fact">
+     <b>초식동물이 증가하면</b>
+     식물에 가해지는 섭식 압력이 커질 수 있습니다. 다만 식물의 종류와 회복 속도에 따라 영향은 달라집니다.
+    </div>
+    <div class="fact">
+     <b>육식동물이 감소하면</b>
+     일부 초식동물의 포식 위험이 낮아져 개체 수가 변할 수 있지만, 다른 요인도 함께 작용합니다.
+    </div>
+   </div>
+   <div class="evidence-note">
+    막대 길이는 실제 개체 수나 측정값이 아닌 관계를 설명하기 위한 임의의 시각적 예시입니다. 어느 한 종의 수만으로 생태계의 상태를 단정할 수 없습니다.
+   </div>
+   <div class="btn-row">
+    <button class="btn" onclick="go('evidence3')">세 번째 증거 확인</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 증거 3: 생태계 먹이 관계 -->
+<section id="evidence3" class="screen meadow-bg">
+ <div class="evidence-content">
+  <div class="evidence-intro">
+   <div class="eyebrow">EVIDENCE · 03</div>
+   <h2>생태계는 서로 연결되어 있습니다.</h2>
+   <p>늑대, 초식동물, 식물은 먹이 관계를 통해 서로 영향을 주고받습니다.</p>
+  </div>
+  <div class="evidence-card">
+   <div class="food-chain">
+    <div class="food-node">
+     <span class="emoji">🌿</span>
+     <strong>식물</strong>
+     <div class="chart-caption">생산자</div>
+    </div>
+    <div class="food-arrow">→</div>
+    <div class="food-node">
+     <span class="emoji">🐑</span>
+     <strong>초식동물</strong>
+     <div class="chart-caption">1차 소비자</div>
+    </div>
+    <div class="food-arrow">→</div>
+    <div class="food-node">
+     <span class="emoji">🐺</span>
+     <strong>육식동물</strong>
+     <div class="chart-caption">상위 소비자</div>
+    </div>
+   </div>
+   <div class="impact-grid">
+    <div class="impact">
+     <strong>초식동물이 크게 증가하면</strong>
+     식물의 섭식량이 늘어 식생 회복에 부담을 줄 수 있습니다.
+    </div>
+    <div class="impact">
+     <strong>초식동물이 크게 감소하면</strong>
+     육식동물의 먹이가 줄고 식물에 대한 섭식 압력도 달라질 수 있습니다.
+    </div>
+    <div class="impact">
+     <strong>육식동물이 감소하면</strong>
+     일부 초식동물의 개체 수와 행동 범위가 변할 가능성이 있습니다.
+    </div>
+    <div class="impact">
+     <strong>식물이 감소하면</strong>
+     초식동물의 먹이와 은신처가 줄어 다른 생물에게도 영향을 미칠 수 있습니다.
+    </div>
+   </div>
+   <div class="evidence-note">
+    화살표는 먹이로 이용되는 관계를 나타냅니다. 실제 생태계에는 여러 종과 복잡한 먹이그물이 존재하며, 모든 관계가 이 세 단계로만 이루어지는 것은 아닙니다.
+   </div>
+   <div class="btn-row">
+    <button class="btn" onclick="go('evidenceComplete')">증거 확인 완료</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 증거 확인 완료 -->
+<section id="evidenceComplete" class="screen court-bg">
+ <div class="court-window"></div>
+ <div class="judge-bench"></div>
+ <div class="court-floor"></div>
+ <div class="content">
+  <div class="complete-card">
+   <div class="complete-symbol">📚</div>
+   <div class="eyebrow">EVIDENCE REVIEW COMPLETE</div>
+   <h2>모든 증거를 확인했습니다.</h2>
+   <p>초원의 식생과 토양 변화, 동물 개체 수의 상호작용, 먹이 관계를 살펴보았습니다.</p>
+   <p>이 자료들은 생태계 변화에 여러 요인이 함께 작용할 수 있음을 보여줍니다. 이제 양측의 주장과 증거를 종합해 분석할 차례입니다.</p>
+   <div class="btn-row" style="justify-content:center">
+    <button class="btn" onclick="go('complete')">AI 분석 단계로 이동</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 현재 AI 분석 단계 연결 대기 화면 -->
+<section id="complete" class="screen court-bg">
+ <div class="court-window"></div>
+ <div class="judge-bench"></div>
+ <div class="court-floor"></div>
+ <div class="content">
+  <div class="complete-card">
+   <div class="complete-symbol">⚖️</div>
+   <div class="eyebrow">TRIAL PREPARATION COMPLETE</div>
+   <h2>증거 확인을 마쳤습니다.</h2>
+   <p>늑대는 양들의 과도한 섭식이 초원 황폐화의 원인이라고 주장했습니다.</p>
+   <p>양은 기후 변화, 인간의 활동 등 여러 요인이 생태계 변화에 영향을 주었을 수 있다고 반박했습니다.</p>
+   <p>이제 양측의 주장과 증거를 바탕으로 생태계 변화의 원인을 분석할 준비가 되었습니다.</p>
+   <div class="btn-row" style="justify-content:center">
+    <button class="btn" onclick="go('home')">메인 화면으로</button>
+   </div>
+  </div>
+ </div>
+</section>
+
 </div>
 
 <script>
 function go(screenId){
- document.querySelectorAll(".screen").forEach(screen=>screen.classList.remove("active"));
+ document.querySelectorAll(".screen").forEach(screen=>{
+  screen.classList.remove("active");
+ });
  const target=document.getElementById(screenId);
- if(target){target.classList.add("active");window.scrollTo(0,0);}
+ if(target){
+  target.classList.add("active");
+  window.scrollTo(0,0);
+ }
 }
-function startWolf(){go("wolfArgument")}
-function startSheep(){go("sheepArgument")}
+
+function startWolf(){
+ go("wolfArgument");
+}
+
+function startSheep(){
+ go("sheepArgument");
+}
+
 function showHowToPlay(){
- alert("게임 안내\n\n1. 사건의 배경을 확인합니다.\n2. 늑대의 주장을 살펴봅니다.\n3. 양의 반론을 살펴봅니다.\n4. 양측의 의견을 비교합니다.");
+ alert("게임 안내\n\n1. 사건의 배경을 확인합니다.\n2. 늑대의 주장을 살펴봅니다.\n3. 양의 반론을 살펴봅니다.\n4. 생태계 증거를 확인합니다.\n5. 다음 AI 분석 단계를 준비합니다.");
 }
 </script>
+
 </body>
 </html>
